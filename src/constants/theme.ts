@@ -7,17 +7,33 @@ import '@/global.css';
 
 import { Platform } from 'react-native';
 
+// 테마와 상관없이 자주 쓰는 색상
+export const Palette = {
+  black: '#000000',
+  white: '#FFFFFF',
+  whiteAlpha85: '#FFFFFFD9',
+  kakao: '#FEE500',
+  main1: '#FC8600',
+  main1Alpha30: '#FC86004D',
+  main2: '#FEF5E5',
+  grey1: '#767676',
+  grey2: '#D9D9D9',
+  sub1: '#FF2E9B',
+  sub2: '#CEFF06',
+  sub3: '#5F3600',
+} as const;
+
 export const Colors = {
   light: {
-    text: '#000000',
-    background: '#ffffff',
+    text: Palette.black,
+    background: Palette.white,
     backgroundElement: '#F0F0F3',
     backgroundSelected: '#E0E1E6',
     textSecondary: '#60646C',
   },
   dark: {
-    text: '#ffffff',
-    background: '#000000',
+    text: Palette.white,
+    background: Palette.black,
     backgroundElement: '#212225',
     backgroundSelected: '#2E3135',
     textSecondary: '#B0B4BA',
@@ -26,30 +42,15 @@ export const Colors = {
 
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
 
-export const Fonts = Platform.select({
-  ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
-  },
-  default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
-  },
-  web: {
-    sans: 'var(--font-display)',
-    serif: 'var(--font-serif)',
-    rounded: 'var(--font-rounded)',
-    mono: 'var(--font-mono)',
-  },
-});
+// 굵기마다 글꼴이 따로 있으므로 fontWeight 대신 fontFamily로 굵기를 고릅니다.
+// 이름은 루트 _layout.tsx의 useFonts 키와 같아야 합니다.
+export const Fonts = {
+  regular: 'Pretendard-Regular',
+  medium: 'Pretendard-Medium',
+  semiBold: 'Pretendard-SemiBold',
+  bold: 'Pretendard-Bold',
+  mono: Platform.select({ ios: 'ui-monospace', default: 'monospace' }),
+};
 
 export const Spacing = {
   half: 2,
