@@ -258,6 +258,7 @@ const styles = StyleSheet.create({
   },
   input: {
     flex: 1,
+    minWidth: 0,
     height: '100%',
     padding: 0,
     color: Palette.black,
@@ -286,15 +287,17 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 12,
   },
+  // 폭이 좁은 기기에서는 네 개가 한 줄에 들어가도록 함께 줄어듭니다.
   profile: {
+    flexShrink: 1,
     width: 70,
-    height: 70,
+    aspectRatio: 1,
     borderRadius: 35,
     overflow: 'hidden',
   },
   profileImage: {
-    width: 70,
-    height: 70,
+    width: '100%',
+    height: '100%',
   },
   selectedRing: {
     ...StyleSheet.absoluteFill,
