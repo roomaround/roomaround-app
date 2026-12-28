@@ -1,7 +1,7 @@
 import { Image } from 'expo-image';
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { BackHandler, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -58,14 +58,17 @@ export default function OnboardingScreen() {
   const isLast = page === PAGES.length - 1;
 
   // Android 뒤로 가기도 화면의 뒤로가기 버튼과 같게 이전 페이지로 갑니다.
-  useEffect(() => {
-    if (page === 0) return;
-    const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
-      setPage(page - 1);
-      return true;
-    });
-    return () => subscription.remove();
-  }, [page]);
+  // 다른 화면이 위에 있을 때 뒤로 가기를 가로채지 않도록, 온보딩이 보일 때만 등록합니다.
+  useFocusEffect(
+    useCallback(() => {
+      if (page === 0) return;
+      const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+        setPage(page - 1);
+        return true;
+      });
+      return () => subscription.remove();
+    }, [page]),
+  );
 
   return (
     <View style={styles.container}>
@@ -128,10 +131,10 @@ export default function OnboardingScreen() {
         {hasButtonStar && (
           <Image source={require('@/assets/images/common/star2-r.svg')} style={styles.buttonStar} />
         )}
-        {/* TODO: 마지막 페이지 다음의 이동은 로그인 화면을 만들면 연결합니다. */}
+        {/* 마지막 페이지의 버튼은 회원가입으로 이동합니다. */}
         <Pressable
           accessibilityRole="button"
-          onPress={() => setPage(Math.min(page + 1, PAGES.length - 1))}
+          onPress={() => (isLast ? router.push('/signup') : setPage(page + 1))}
           style={[styles.button, isLast && styles.startButton]}>
           <Text style={[styles.buttonText, isLast && styles.startButtonText]}>
             {isLast ? '탐험 시작하기' : '다음으로'}
@@ -180,7 +183,7 @@ export default function OnboardingScreen() {
           <Pressable
             accessibilityRole="button"
             hitSlop={Spacing.three}
-            onPress={() => router.push('/login')}
+            onPress={() => router.push('/signup')}
             style={styles.skipButton}>
             <Text style={styles.skip}>건너뛰기</Text>
           </Pressable>
