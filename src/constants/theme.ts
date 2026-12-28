@@ -45,6 +45,7 @@ export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
 // 굵기마다 글꼴이 따로 있으므로 fontWeight 대신 fontFamily로 굵기를 고릅니다.
 // 이름은 루트 _layout.tsx의 useFonts 키와 같아야 합니다.
 export const Fonts = {
+  light: 'Pretendard-Light',
   regular: 'Pretendard-Regular',
   medium: 'Pretendard-Medium',
   semiBold: 'Pretendard-SemiBold',
