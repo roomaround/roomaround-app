@@ -78,8 +78,10 @@ export default function LoginScreen() {
 
       <View style={[styles.signupRow, { bottom: insets.bottom + Spacing.five }]}>
         <Text style={styles.signupGuide}>계정이 아직 없으신가요?</Text>
-        {/* TODO: 회원가입 화면을 만들면 연결합니다. */}
-        <Pressable accessibilityRole="button" hitSlop={Spacing.three}>
+        <Pressable
+          accessibilityRole="button"
+          hitSlop={Spacing.three}
+          onPress={() => router.push('/signup')}>
           <Text style={styles.signupText}>회원가입</Text>
         </Pressable>
       </View>

@@ -16,6 +16,7 @@ export const Palette = {
   main1: '#FC8600',
   main1Alpha30: '#FC86004D',
   main2: '#FEF5E5',
+  main3: '#FDF7F1',
   grey1: '#767676',
   grey2: '#D9D9D9',
   sub1: '#FF2E9B',
