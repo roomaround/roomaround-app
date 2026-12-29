@@ -2,17 +2,18 @@ import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import MoreButton from '@/components/common/MoreButton';
 import ProfileStack from '@/components/common/ProfileStack';
+import RecommendNote from '@/components/common/RecommendNote';
 import ThemeCard from '@/components/common/ThemeCard';
 import RecruitingParty from '@/components/home/RecruitingParty';
-import { Fonts, Palette, Spacing } from '@/constants/theme';
+import { DESIGN_WIDTH, Fonts, Palette, Spacing } from '@/constants/theme';
+import { useDesignScale } from '@/hooks/useDesignScale';
 
-// 시안의 화면 폭. 아래 크기 값은 모두 이 폭을 기준으로 합니다.
-const DESIGN_WIDTH = 393;
+// 아래 크기 값은 모두 시안 폭(DESIGN_WIDTH)을 기준으로 합니다.
 const HEADER_HEIGHT = 53;
 const PAPER_HEIGHT = 380;
 // 종이와 그 안의 내용을 함께 키우는 배율
@@ -25,6 +26,7 @@ const NOTICE = '내 동행 모집글에 무무님이 신청을 보냈어요. 신
 // TODO: 추천 테마 API를 연결하면 바꿉니다.
 const RECOMMENDED_THEMES = [
   {
+    id: 1,
     image: require('@/assets/images/theme/theme1.jpg'),
     title: '꿈의 공장',
     minutes: 60,
@@ -33,6 +35,7 @@ const RECOMMENDED_THEMES = [
     category: '#감성',
   },
   {
+    id: 2,
     image: require('@/assets/images/theme/theme2.jpg'),
     title: '요정의 집',
     minutes: 70,
@@ -44,10 +47,9 @@ const RECOMMENDED_THEMES = [
 
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
-  const { width } = useWindowDimensions();
   const [contentHeight, setContentHeight] = useState(0);
   // 시안 폭으로 배치한 내용을 기기 폭에 맞춰 통째로 확대·축소해, 어느 기기에서나 비율을 지킵니다.
-  const scale = width / DESIGN_WIDTH;
+  const scale = useDesignScale();
   // background.svg(393x1616)를 화면 폭에 맞췄을 때의 높이
   const backgroundHeight = 1616 * scale;
 
@@ -109,14 +111,16 @@ export default function HomeScreen() {
 
             <View style={styles.notice}>
               <Image source={require('@/assets/images/alram/alarm-m.svg')} style={styles.noticeIcon} />
-              <Text numberOfLines={1} style={styles.noticeText}>
+              <Text numberOfLines={1} maxFontSizeMultiplier={1} style={styles.noticeText}>
                 {NOTICE}
               </Text>
             </View>
 
             <View style={styles.greeting}>
               {/* TODO: 로그인 API를 연결하면 사용자 닉네임으로 바꿉니다. */}
-              <Text style={styles.greetingText}>{'움움님,\n다음 탈출은 어디로 갈까요?'}</Text>
+              <Text maxFontSizeMultiplier={1} style={styles.greetingText}>
+                {'움움님,\n다음 탈출은 어디로 갈까요?'}
+              </Text>
               <View style={styles.door}>
                 <Image source={require('@/assets/images/common/door.png')} style={styles.doorImage} />
               </View>
@@ -198,27 +202,21 @@ export default function HomeScreen() {
                   </Text>
                   <Image source={require('@/assets/images/home/flag.svg')} style={styles.flag} />
                 </View>
-                {/* TODO: 추천 테마 화면을 만들면 연결합니다. */}
-                <MoreButton />
+                <MoreButton onPress={() => router.navigate('/explore')} />
               </View>
               <View style={styles.themeRow}>
                 {RECOMMENDED_THEMES.map((theme) => (
-                  <ThemeCard key={theme.title} {...theme} />
+                  <ThemeCard
+                    key={theme.id}
+                    {...theme}
+                    onPress={() =>
+                      router.push({ pathname: '/themes/[themeId]', params: { themeId: theme.id } })
+                    }
+                  />
                 ))}
               </View>
               <View style={styles.recommendNote}>
-                <View style={styles.recommendTexts}>
-                  <Text numberOfLines={1} adjustsFontSizeToFit style={styles.recommendTitle}>
-                    아직 못 가본 테마만 골라봤어요!
-                  </Text>
-                  <Text style={styles.recommendDescription}>
-                    {'우리 파티가 모두 안 해본 방을\n우선으로 추천해드려요.'}
-                  </Text>
-                </View>
-                <Image
-                  source={require('@/assets/images/common/character-flag.svg')}
-                  style={styles.characterFlag}
-                />
+                <RecommendNote />
               </View>
             </View>
             <RecruitingParty />
@@ -555,43 +553,7 @@ const styles = StyleSheet.create({
     gap: Spacing.two,
   },
   recommendNote: {
-    width: 345,
-    maxWidth: '100%',
-    minHeight: 100,
     marginTop: Spacing.three,
-    alignSelf: 'center',
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 17,
-    paddingVertical: 24,
-    borderRadius: 30,
-    borderTopLeftRadius: 4,
-    backgroundColor: Palette.recommendTint,
-    // Figma의 Drop shadow (X 0, Y 2, Blur 10, Spread 0, 검정 15%)
-    boxShadow: [
-      { offsetX: 0, offsetY: 2, blurRadius: 10, spreadDistance: 0, color: Palette.blackAlpha15 },
-    ],
-  },
-  recommendTexts: {
-    flex: 1,
-  },
-  recommendTitle: {
-    color: Palette.black,
-    fontFamily: Fonts.semiBold,
-    fontSize: 16,
-    letterSpacing: -0.4,
-  },
-  recommendDescription: {
-    color: Palette.black,
-    fontFamily: Fonts.regular,
-    fontSize: 14,
-  },
-  // 그림(72)이 세로 여백 안쪽(52)보다 커서, 상자가 늘어나지 않게 위아래를 당깁니다.
-  characterFlag: {
-    width: 60,
-    height: 72,
-    marginVertical: -10,
-    bottom: -3,
   },
   sectionTitleRow: {
     flexDirection: 'row',

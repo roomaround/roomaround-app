@@ -3,10 +3,17 @@ import { Pressable, StyleSheet, Text } from 'react-native';
 
 import { Fonts, Palette, Spacing } from '@/constants/theme';
 
-export default function MoreButton() {
-  // TODO: 이동할 화면이 생기면 onPress를 받아 연결합니다.
+type MoreButtonProps = {
+  onPress?: () => void;
+};
+
+export default function MoreButton({ onPress }: MoreButtonProps) {
   return (
-    <Pressable accessibilityRole="button" hitSlop={Spacing.three} style={styles.more}>
+    <Pressable
+      accessibilityRole="button"
+      hitSlop={Spacing.three}
+      onPress={onPress}
+      style={styles.more}>
       <Text style={styles.text}>더보기</Text>
       <Image
         source={require('@/assets/images/login/next.svg')}
