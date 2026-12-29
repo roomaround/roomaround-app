@@ -5,9 +5,13 @@ import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import AlarmButton, { ALARM_BOX_WIDTH } from '@/components/common/AlarmButton';
+import DdayBadge from '@/components/common/DdayBadge';
 import MoreButton from '@/components/common/MoreButton';
+import NoticeBar from '@/components/common/NoticeBar';
 import ProfileStack from '@/components/common/ProfileStack';
 import RecommendNote from '@/components/common/RecommendNote';
+import ProgressBar from '@/components/common/ProgressBar';
 import ThemeCard from '@/components/common/ThemeCard';
 import RecruitingParty from '@/components/home/RecruitingParty';
 import { DESIGN_WIDTH, Fonts, Palette, Spacing } from '@/constants/theme';
@@ -19,9 +23,6 @@ const PAPER_HEIGHT = 380;
 // 종이와 그 안의 내용을 함께 키우는 배율
 const PAPER_SCALE = 1.14;
 const TRIANGLE_WIDTH = 27;
-const ALARM_BOX_WIDTH = 67;
-// TODO: 알림 API를 연결하면 최신 알림 문구로 바꿉니다.
-const NOTICE = '내 동행 모집글에 무무님이 신청을 보냈어요. 신청을 확인해보세요';
 
 // TODO: 추천 테마 API를 연결하면 바꿉니다.
 const RECOMMENDED_THEMES = [
@@ -100,20 +101,11 @@ export default function HomeScreen() {
                 </View>
                 <View style={styles.triangle} />
               </View>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="알림"
-                onPress={() => router.push('/notifications')}
-                style={styles.alarmBox}>
-                <Image source={require('@/assets/images/alram/alarm-b.svg')} style={styles.alarmIcon} />
-              </Pressable>
+              <AlarmButton />
             </View>
 
             <View style={styles.notice}>
-              <Image source={require('@/assets/images/alram/alarm-m.svg')} style={styles.noticeIcon} />
-              <Text numberOfLines={1} maxFontSizeMultiplier={1} style={styles.noticeText}>
-                {NOTICE}
-              </Text>
+              <NoticeBar />
             </View>
 
             <View style={styles.greeting}>
@@ -163,18 +155,10 @@ export default function HomeScreen() {
                   <Text maxFontSizeMultiplier={1} style={styles.schedule}>이번 주 토요일 강남 15:30 탈출</Text>
                   <View style={styles.voteRow}>
                     <Text maxFontSizeMultiplier={1} style={styles.voteStatus}>4명 중 3명 투표 완료</Text>
-                    <View style={styles.dday}>
-                      <Text maxFontSizeMultiplier={1} style={styles.ddayText}>D-3</Text>
-                    </View>
+                    <DdayBadge label="D-3" />
                   </View>
                   <View style={styles.progress}>
-                    <View
-                      accessible
-                      accessibilityRole="progressbar"
-                      accessibilityLabel="4명 중 3명 투표 완료"
-                      style={styles.progressTrack}>
-                      <View style={styles.progressFill} />
-                    </View>
+                    <ProgressBar ratio={3 / 4} label="4명 중 3명 투표 완료" />
                     <Image source={require('@/assets/images/home/chest.svg')} style={styles.chest} />
                   </View>
                   {/* TODO: 테마 투표 화면을 만들면 연결합니다. */}
@@ -245,7 +229,8 @@ const styles = StyleSheet.create({
   },
   content: {
     width: DESIGN_WIDTH,
-    transformOrigin: 'top left',
+    alignSelf: 'center',
+    transformOrigin: 'top',
   },
   header: {
     flexDirection: 'row',
@@ -274,19 +259,6 @@ const styles = StyleSheet.create({
     borderBottomColor: 'transparent',
     borderLeftColor: Palette.white,
   },
-  alarmBox: {
-    width: ALARM_BOX_WIDTH,
-    height: HEADER_HEIGHT,
-    justifyContent: 'center',
-    paddingLeft: 15,
-    borderTopLeftRadius: 99,
-    borderBottomLeftRadius: 99,
-    backgroundColor: Palette.white,
-  },
-  alarmIcon: {
-    width: 30,
-    height: 30,
-  },
   logoStar: {
     position: 'absolute',
     left: -25,
@@ -307,30 +279,8 @@ const styles = StyleSheet.create({
     width: 180,
     height: 180,
   },
-  // 높이 33을 지키려고 세로 여백 대신 가운데 정렬을 씁니다.
   notice: {
-    width: 310,
-    maxWidth: '100%',
-    height: 33,
     marginTop: 14,
-    alignSelf: 'center',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-    paddingHorizontal: 14,
-    borderRadius: 99,
-    backgroundColor: Palette.white,
-  },
-  noticeIcon: {
-    width: 21,
-    height: 21,
-  },
-  noticeText: {
-    flex: 1,
-    color: Palette.black,
-    fontFamily: Fonts.medium,
-    fontSize: 14,
-    letterSpacing: -0.35,
   },
   greeting: {
     width: 335,
@@ -452,34 +402,10 @@ const styles = StyleSheet.create({
     fontSize: 13,
     letterSpacing: -0.325,
   },
-  dday: {
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    backgroundColor: Palette.sub2,
-    borderRadius: 99,
-  },
-  ddayText: {
-    color: Palette.black,
-    fontFamily: Fonts.bold,
-    fontSize: 12,
-    lineHeight: 16,
-  },
   progress: {
     marginTop: 12,
     height: 8,
     justifyContent: 'center',
-  },
-  progressTrack: {
-    height: 8,
-    borderRadius: 99,
-    backgroundColor: Palette.grey2,
-  },
-  // 4명 중 3명
-  progressFill: {
-    width: '75%',
-    height: 8,
-    borderRadius: 99,
-    backgroundColor: Palette.sub1,
   },
   chest: {
     position: 'absolute',

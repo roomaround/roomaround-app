@@ -2,9 +2,8 @@ import { Image, type ImageSource } from 'expo-image';
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import ThemeMeta from '@/components/common/ThemeMeta';
 import { Fonts, Palette, Spacing } from '@/constants/theme';
-
-const LEVELS = [1, 2, 3, 4, 5];
 
 export type ThemeCardProps = {
   image: ImageSource | number;
@@ -43,31 +42,12 @@ export default function ThemeCard({
         </Text>
         {titleAction}
       </View>
-      <View style={styles.row}>
-        <Image source={require('@/assets/images/common/time-icon-g.svg')} style={styles.icon} />
-        <Text style={styles.meta}>{minutes}분</Text>
-      </View>
-      <View style={styles.row}>
-        <Image source={require('@/assets/images/common/people-icon-g.svg')} style={styles.icon} />
-        <Text style={styles.meta}>{people}</Text>
-      </View>
-      <View accessible accessibilityLabel={`난이도 5단계 중 ${difficulty}단계`} style={styles.row}>
-        <Text style={styles.meta}>난이도</Text>
-        <View style={styles.stars}>
-          {LEVELS.map((level) => (
-            <Image
-              key={level}
-              source={
-                level <= difficulty
-                  ? require('@/assets/images/login/star-y.svg')
-                  : require('@/assets/images/login/star-g.svg')
-              }
-              style={styles.star}
-            />
-          ))}
-        </View>
-      </View>
-      <Text style={[styles.meta, styles.category]}>{category}</Text>
+      <ThemeMeta
+        minutes={minutes}
+        people={people}
+        difficulty={difficulty}
+        category={category}
+      />
     </Pressable>
   );
 }
@@ -100,30 +80,5 @@ const styles = StyleSheet.create({
     fontFamily: Fonts.semiBold,
     fontSize: 16,
     letterSpacing: -0.4,
-  },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-  },
-  icon: {
-    width: 12,
-    height: 12,
-  },
-  meta: {
-    lineHeight: 17,
-    color: Palette.blackAlpha60,
-    fontFamily: Fonts.regular,
-    fontSize: 14,
-  },
-  stars: {
-    flexDirection: 'row',
-  },
-  star: {
-    width: 15,
-    height: 15,
-  },
-  category: {
-    alignSelf: 'flex-start',
   },
 });
