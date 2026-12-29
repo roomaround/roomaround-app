@@ -16,14 +16,19 @@ export default function TabLayout() {
 
   if (shouldRedirect) return <Redirect href="/onboarding" />;
 
-  // 선언한 화면만 보입니다. 순서는 BottomNav의 TABS가 정합니다.
+  // 탭 버튼은 BottomNav의 TABS에 있는 화면만 생깁니다. themes 화면은 탭 바를 유지하려고 여기에 둡니다.
+  // 뒤로 가면 홈이 아니라 직전 화면으로 돌아가게 backBehavior를 history로 둡니다.
   return (
-    <Tabs screenOptions={{ headerShown: false }} tabBar={(props) => <BottomNav {...props} />}>
+    <Tabs
+      backBehavior="history"
+      screenOptions={{ headerShown: false }} tabBar={(props) => <BottomNav {...props} />}>
       <Tabs.Screen name="index" />
       <Tabs.Screen name="explore" />
       <Tabs.Screen name="my-party" />
       <Tabs.Screen name="community" />
       <Tabs.Screen name="my" />
+      <Tabs.Screen name="themes/[themeId]" />
+      <Tabs.Screen name="themes/[themeId]/reviews" />
     </Tabs>
   );
 }

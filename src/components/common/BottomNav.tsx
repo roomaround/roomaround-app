@@ -14,7 +14,7 @@ const TABS = [
   },
   {
     name: 'explore',
-    label: '검색',
+    label: '탐색',
     icon: require('@/assets/images/common/nav-search-b.svg'),
     activeIcon: require('@/assets/images/common/nav-search-m.svg'),
   },
@@ -45,6 +45,9 @@ export default function BottomNav({ state, emitter, navigateToTab, insets }: Bot
         const index = state.routes.findIndex((route) => route.name === tab.name);
         const route = state.routes[index];
         const focused = state.index === index;
+        // 테마 상세를 보는 동안에는 탐색 탭을 선택된 것으로 표시합니다.
+        const selected =
+          focused || (tab.name === 'explore' && state.routes[state.index].name.startsWith('themes/'));
 
         const handlePress = () => {
           const event = emitter.emit({
@@ -59,11 +62,11 @@ export default function BottomNav({ state, emitter, navigateToTab, insets }: Bot
           <Pressable
             key={tab.name}
             accessibilityRole="tab"
-            accessibilityState={{ selected: focused }}
+            accessibilityState={{ selected }}
             onPress={handlePress}
             style={styles.tab}>
-            <Image source={focused ? tab.activeIcon : tab.icon} style={styles.icon} />
-            <Text style={styles.label}>{tab.label}</Text>
+            <Image source={selected ? tab.activeIcon : tab.icon} style={styles.icon} />
+            <Text numberOfLines={1} maxFontSizeMultiplier={1} style={styles.label}>{tab.label}</Text>
           </Pressable>
         );
       })}
