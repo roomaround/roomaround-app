@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { Pressable, SectionList, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import InvitePopup from '@/components/party/InvitePopup';
 import { Fonts, Palette, Spacing } from '@/constants/theme';
 import { NOTIFICATION_SECTIONS } from '@/mocks/notifications';
 
@@ -24,9 +25,22 @@ export default function NotificationsScreen() {
   const scale = width / DESIGN_WIDTH;
   const [read, setRead] = useState(() => new Set(readIds));
 
+  const [inviteVisible, setInviteVisible] = useState(false);
+  // 다시 열 때마다 초대 내용부터 보이게 팝업을 새로 만듭니다.
+  const [inviteKey, setInviteKey] = useState(0);
+
   const markRead = (ids: string[]) => {
     ids.forEach((id) => readIds.add(id));
     setRead(new Set(readIds));
+  };
+
+  const handlePressItem = (id: string) => {
+    markRead([id]);
+    // TODO: 다른 알림은 이동할 화면이 생기면 연결합니다.
+    if (id === 'invite') {
+      setInviteKey((key) => key + 1);
+      setInviteVisible(true);
+    }
   };
 
   return (
@@ -85,11 +99,10 @@ export default function NotificationsScreen() {
                 const unread = !read.has(item.id);
 
                 return (
-                  // TODO: 이동할 화면이 생기면 알림 종류에 따라 연결합니다.
                   <Pressable
                     accessibilityRole="button"
                     accessibilityLabel={`${unread ? '안 읽음, ' : ''}${item.title}, ${item.body}, ${item.time}`}
-                    onPress={() => markRead([item.id])}
+                    onPress={() => handlePressItem(item.id)}
                     style={styles.item}>
                     <Image source={item.icon} contentFit="contain" style={styles.icon} />
                     <View style={styles.texts}>
@@ -110,6 +123,11 @@ export default function NotificationsScreen() {
           </View>
         </View>
       </View>
+      <InvitePopup
+        key={inviteKey}
+        visible={inviteVisible}
+        onClose={() => setInviteVisible(false)}
+      />
     </View>
   );
 }
