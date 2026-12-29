@@ -1,4 +1,5 @@
 import { Image } from 'expo-image';
+import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
@@ -97,8 +98,11 @@ export default function HomeScreen() {
                 </View>
                 <View style={styles.triangle} />
               </View>
-              {/* TODO: 알림 화면(notifications)을 만들면 연결합니다. */}
-              <Pressable accessibilityRole="button" accessibilityLabel="알림" style={styles.alarmBox}>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="알림"
+                onPress={() => router.push('/notifications')}
+                style={styles.alarmBox}>
                 <Image source={require('@/assets/images/alram/alarm-b.svg')} style={styles.alarmIcon} />
               </Pressable>
             </View>
