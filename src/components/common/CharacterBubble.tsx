@@ -5,12 +5,15 @@ import { Fonts, Palette, Spacing } from '@/constants/theme';
 
 type CharacterBubbleProps = {
   message: string;
+  // 글 앞에 느낌표 아이콘을 붙입니다.
+  alert?: boolean;
 };
 
-export default function CharacterBubble({ message }: CharacterBubbleProps) {
+export default function CharacterBubble({ message, alert }: CharacterBubbleProps) {
   return (
     <View style={styles.container}>
-      <Text style={styles.message}>{message}</Text>
+      {alert && <Image source={require('@/assets/images/party/alert.svg')} style={styles.alert} />}
+      <Text maxFontSizeMultiplier={1} style={styles.message}>{message}</Text>
       <Image source={require('@/assets/images/common/character-head.svg')} style={styles.character} />
     </View>
   );
@@ -30,6 +33,10 @@ const styles = StyleSheet.create({
     boxShadow: [
       { offsetX: 0, offsetY: 2, blurRadius: 10, spreadDistance: 0, color: Palette.blackAlpha15 },
     ],
+  },
+  alert: {
+    width: 16,
+    height: 16,
   },
   message: {
     flex: 1,
