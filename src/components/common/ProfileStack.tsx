@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { Palette } from '@/constants/theme';
 
 // TODO: 파티 API를 연결하면 참여자 프로필을 받습니다.
-const PROFILES = [
+export const PROFILES = [
   require('@/assets/images/login/profile1.svg'),
   require('@/assets/images/login/profile2.svg'),
   require('@/assets/images/login/profile3.svg'),
@@ -13,14 +13,16 @@ const PROFILES = [
 
 type ProfileStackProps = {
   size: number;
+  // 가로와 세로가 다를 때만 줍니다.
+  height?: number;
 };
 
-export default function ProfileStack({ size }: ProfileStackProps) {
+export default function ProfileStack({ size, height = size }: ProfileStackProps) {
   return (
     <View style={styles.row}>
       {PROFILES.map((source, index) => (
         <View key={index} style={[styles.profile, index > 0 && styles.overlap]}>
-          <Image source={source} style={{ width: size, height: size }} />
+          <Image source={source} style={{ width: size, height }} />
         </View>
       ))}
     </View>

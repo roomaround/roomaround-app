@@ -16,7 +16,7 @@ export default function TabLayout() {
 
   if (shouldRedirect) return <Redirect href="/onboarding" />;
 
-  // 탭 버튼은 BottomNav의 TABS에 있는 화면만 생깁니다. themes 화면은 탭 바를 유지하려고 여기에 둡니다.
+  // 탭 버튼은 BottomNav의 TABS에 있는 화면만 생깁니다. themes, parties 화면은 탭 바를 유지하려고 여기에 둡니다.
   // 뒤로 가면 홈이 아니라 직전 화면으로 돌아가게 backBehavior를 history로 둡니다.
   return (
     <Tabs
@@ -29,6 +29,9 @@ export default function TabLayout() {
       <Tabs.Screen name="my" />
       <Tabs.Screen name="themes/[themeId]" />
       <Tabs.Screen name="themes/[themeId]/reviews" />
+      <Tabs.Screen name="parties/[partyId]/vote" />
+      <Tabs.Screen name="parties/[partyId]/recommendations" />
+      <Tabs.Screen name="parties/[partyId]/decision" />
     </Tabs>
   );
 }

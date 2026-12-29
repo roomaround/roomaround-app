@@ -45,9 +45,12 @@ export default function BottomNav({ state, emitter, navigateToTab, insets }: Bot
         const index = state.routes.findIndex((route) => route.name === tab.name);
         const route = state.routes[index];
         const focused = state.index === index;
-        // 테마 상세를 보는 동안에는 탐색 탭을 선택된 것으로 표시합니다.
+        // 테마 상세를 보는 동안에는 탐색 탭을, 파티 하위 화면에서는 내 파티 탭을 선택된 것으로 표시합니다.
+        const currentName = state.routes[state.index].name;
         const selected =
-          focused || (tab.name === 'explore' && state.routes[state.index].name.startsWith('themes/'));
+          focused ||
+          (tab.name === 'explore' && currentName.startsWith('themes/')) ||
+          (tab.name === 'my-party' && currentName.startsWith('parties/'));
 
         const handlePress = () => {
           const event = emitter.emit({
