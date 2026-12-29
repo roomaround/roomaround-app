@@ -1,7 +1,7 @@
 import { Image } from 'expo-image';
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { BackHandler, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -10,12 +10,15 @@ import { Fonts, Palette, Spacing } from '@/constants/theme';
 
 const HEADER_HEIGHT = 44;
 const BUTTON_HEIGHT = 48;
+const BUTTON_STAR_SIZE = 230;
+const BUTTON_STAR_RIGHT = -(Spacing.six + Spacing.five + Spacing.four);
 const LOGIN_ROW_HEIGHT = 28;
 const PAGE_FADE_DURATION = 350;
 const DESIGN_WIDTH = 390;
-// 시안(390x844) 기준 이미지 크기 비율. 키우거나 줄일 때는 350을 바꿉니다.
-const IMAGE_WIDTH_RATIO = 350 / DESIGN_WIDTH;
-const IMAGE_HEIGHT_RATIO = 350 / 844;
+// 시안(390x844)에서 하단 바(34)를 뺀 높이
+const DESIGN_HEIGHT = 810;
+// 시안 기준 이미지 크기
+const IMAGE_SIZE = 350;
 // 이미지와 제목 사이 간격 비율
 const TITLE_GAP_RATIO = 20 / 844;
 
@@ -50,22 +53,28 @@ const PAGES = [
 export default function OnboardingScreen() {
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
-  // 세로가 짧은 기기에서는 높이에 맞춰 줄입니다.
-  const imageSize = Math.min(width * IMAGE_WIDTH_RATIO, height * IMAGE_HEIGHT_RATIO);
+  // 폭과 높이 중 더 빠듯한 쪽에 맞춰 이미지와 장식의 크기를 정합니다.
+  const scale = Math.min(width / DESIGN_WIDTH, (height - insets.bottom) / DESIGN_HEIGHT);
+  const imageSize = IMAGE_SIZE * scale;
+  // 글자와 버튼 뒤의 별은 작은 기기에서 줄이기만 하고, 큰 기기에서 키우지 않습니다.
+  const shrink = Math.min(1, scale);
   // 페이지는 이전·다음 버튼으로만 이동합니다. 스와이프는 지원하지 않습니다.
   const [page, setPage] = useState(0);
   const { image, title, description, decoration, star, hasButtonStar } = PAGES[page];
   const isLast = page === PAGES.length - 1;
 
   // Android 뒤로 가기도 화면의 뒤로가기 버튼과 같게 이전 페이지로 갑니다.
-  useEffect(() => {
-    if (page === 0) return;
-    const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
-      setPage(page - 1);
-      return true;
-    });
-    return () => subscription.remove();
-  }, [page]);
+  // 다른 화면이 위에 있을 때 뒤로 가기를 가로채지 않도록, 온보딩이 보일 때만 등록합니다.
+  useFocusEffect(
+    useCallback(() => {
+      if (page === 0) return;
+      const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+        setPage(page - 1);
+        return true;
+      });
+      return () => subscription.remove();
+    }, [page]),
+  );
 
   return (
     <View style={styles.container}>
@@ -91,8 +100,8 @@ export default function OnboardingScreen() {
               {
                 top: decoration.top,
                 right: decoration.right,
-                width: (decoration.width * width) / DESIGN_WIDTH,
-                height: (decoration.height * width) / DESIGN_WIDTH,
+                width: decoration.width * scale,
+                height: decoration.height * scale,
               },
             ]}
           />
@@ -102,8 +111,19 @@ export default function OnboardingScreen() {
               style={[styles.titleStar, { top: height * TITLE_GAP_RATIO - 45 }]}
             />
           )}
-          <Text style={[styles.title, { marginTop: height * TITLE_GAP_RATIO }]}>{title}</Text>
-          <Text style={styles.description}>{description}</Text>
+          <Text
+            maxFontSizeMultiplier={1.2}
+            style={[
+              styles.title,
+              { marginTop: height * TITLE_GAP_RATIO, fontSize: 32 * shrink, lineHeight: 42 * shrink },
+            ]}>
+            {title}
+          </Text>
+          <Text
+            maxFontSizeMultiplier={1.2}
+            style={[styles.description, { fontSize: 16 * shrink, lineHeight: 24 * shrink }]}>
+            {description}
+          </Text>
         </View>
 
         <Image
@@ -126,12 +146,23 @@ export default function OnboardingScreen() {
           },
         ]}>
         {hasButtonStar && (
-          <Image source={require('@/assets/images/common/star2-r.svg')} style={styles.buttonStar} />
+          <Image
+            source={require('@/assets/images/common/star2-r.svg')}
+            style={[
+              styles.buttonStar,
+              {
+                right: BUTTON_STAR_RIGHT * shrink,
+                top: (BUTTON_HEIGHT - BUTTON_STAR_SIZE * shrink) / 2,
+                width: BUTTON_STAR_SIZE * shrink,
+                height: BUTTON_STAR_SIZE * shrink,
+              },
+            ]}
+          />
         )}
-        {/* TODO: 마지막 페이지 다음의 이동은 로그인 화면을 만들면 연결합니다. */}
+        {/* 마지막 페이지의 버튼은 회원가입으로 이동합니다. */}
         <Pressable
           accessibilityRole="button"
-          onPress={() => setPage(Math.min(page + 1, PAGES.length - 1))}
+          onPress={() => (isLast ? router.push('/signup') : setPage(page + 1))}
           style={[styles.button, isLast && styles.startButton]}>
           <Text style={[styles.buttonText, isLast && styles.startButtonText]}>
             {isLast ? '탐험 시작하기' : '다음으로'}
@@ -180,7 +211,7 @@ export default function OnboardingScreen() {
           <Pressable
             accessibilityRole="button"
             hitSlop={Spacing.three}
-            onPress={() => router.push('/login')}
+            onPress={() => router.push('/signup')}
             style={styles.skipButton}>
             <Text style={styles.skip}>건너뛰기</Text>
           </Pressable>
@@ -260,10 +291,6 @@ const styles = StyleSheet.create({
   },
   buttonStar: {
     position: 'absolute',
-    right: -(Spacing.six + Spacing.five + Spacing.four),
-    top: (BUTTON_HEIGHT - 230) / 2,
-    width: 230,
-    height: 230,
   },
   button: {
     height: BUTTON_HEIGHT,
@@ -312,16 +339,12 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   title: {
-    fontSize: 32,
-    lineHeight: 42,
     letterSpacing: -0.8,
     paddingHorizontal: Spacing.four,
     color: Palette.black,
     fontFamily: Fonts.bold,
   },
   description: {
-    fontSize: 16,
-    lineHeight: 24,
     letterSpacing: -0.4,
     marginTop: Spacing.one,
     paddingHorizontal: Spacing.four,

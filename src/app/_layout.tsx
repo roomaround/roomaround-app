@@ -15,6 +15,8 @@ export default function RootLayout() {
     'Pretendard-Medium': require('@/assets/fonts/Pretendard-Medium.otf'),
     'Pretendard-SemiBold': require('@/assets/fonts/Pretendard-SemiBold.otf'),
     'Pretendard-Bold': require('@/assets/fonts/Pretendard-Bold.otf'),
+    'Pretendard-ExtraBold': require('@/assets/fonts/Pretendard-ExtraBold.otf'),
+    'GangwonEduPower-ExtraBold': require('@/assets/fonts/GangwonEduPower-ExtraBold.ttf'),
   });
 
   // 폰트를 불러올 때까지 스플래시를 유지합니다. 실패하면 시스템 폰트로 보여줍니다.

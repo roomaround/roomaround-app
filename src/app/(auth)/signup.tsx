@@ -46,8 +46,12 @@ export default function SignupScreen() {
   const [channelIds, setChannelIds] = useState<string[]>([]);
   const allAgreed = agreedIds.length === TERMS.length;
 
+  // 마케팅 수신에 동의하면 수신 방법을 하나 이상 골라야 합니다.
+  const needsChannel = agreedIds.includes('marketing') && channelIds.length === 0;
+
   // 닉네임, 프로필, 필수 약관을 모두 채워야 가입할 수 있습니다.
   const canSubmit =
+    !needsChannel &&
     nickname.trim() !== '' &&
     profileId !== null &&
     TERMS.every(({ id, tag }) => tag !== '[필수]' || agreedIds.includes(id));
@@ -176,6 +180,11 @@ export default function SignupScreen() {
                   );
                 })}
               </View>
+              {needsChannel && (
+                <Text accessibilityLiveRegion="polite" style={styles.channelError}>
+                  수신 방법을 1개 이상 선택해 주세요
+                </Text>
+              )}
             </View>
           </View>
         </View>
@@ -249,6 +258,7 @@ const styles = StyleSheet.create({
   },
   input: {
     flex: 1,
+    minWidth: 0,
     height: '100%',
     padding: 0,
     color: Palette.black,
@@ -277,15 +287,17 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 12,
   },
+  // 폭이 좁은 기기에서는 네 개가 한 줄에 들어가도록 함께 줄어듭니다.
   profile: {
+    flexShrink: 1,
     width: 70,
-    height: 70,
+    aspectRatio: 1,
     borderRadius: 35,
     overflow: 'hidden',
   },
   profileImage: {
-    width: 70,
-    height: 70,
+    width: '100%',
+    height: '100%',
   },
   selectedRing: {
     ...StyleSheet.absoluteFill,
@@ -354,7 +366,7 @@ const styles = StyleSheet.create({
   channelField: {
     // 줄 테두리(1) + 왼쪽 여백(12) + 체크박스(19) + 간격(15)
     marginLeft: 47,
-    gap: 12,
+    gap: Spacing.two,
   },
   channelTitle: {
     color: Palette.black,
@@ -366,6 +378,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: Spacing.three,
+  },
+  channelError: {
+    color: Palette.main1,
+    fontFamily: Fonts.medium,
+    fontSize: 12,
   },
   channel: {
     flexDirection: 'row',

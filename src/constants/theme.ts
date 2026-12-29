@@ -10,11 +10,18 @@ import { Platform } from 'react-native';
 // 테마와 상관없이 자주 쓰는 색상
 export const Palette = {
   black: '#000000',
+  blackAlpha15: '#00000026',
+  blackAlpha18: '#0000002E',
+  blackAlpha60: '#00000099',
+  blackAlpha25: '#00000040',
   white: '#FFFFFF',
   whiteAlpha85: '#FFFFFFD9',
   kakao: '#FEE500',
   main1: '#FC8600',
+  savedButton: '#FF99004D',
   main1Alpha30: '#FC86004D',
+  recommendTint: '#FDA1021A',
+  peach: '#FFE4C8',
   main2: '#FEF5E5',
   main3: '#FDF7F1',
   grey1: '#767676',
@@ -51,6 +58,9 @@ export const Fonts = {
   medium: 'Pretendard-Medium',
   semiBold: 'Pretendard-SemiBold',
   bold: 'Pretendard-Bold',
+  extraBold: 'Pretendard-ExtraBold',
+  // 강원교육튼튼체. 제목 장식용입니다.
+  gangwon: 'GangwonEduPower-ExtraBold',
   mono: Platform.select({ ios: 'ui-monospace', default: 'monospace' }),
 };
 
@@ -64,5 +74,7 @@ export const Spacing = {
   six: 64,
 } as const;
 
+// 시안의 화면 폭
+export const DESIGN_WIDTH = 393;
 export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
 export const MaxContentWidth = 800;

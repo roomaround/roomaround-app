@@ -1,0 +1,48 @@
+import { Image } from 'expo-image';
+import { StyleSheet, Text, View } from 'react-native';
+
+import { Fonts, Palette, Spacing } from '@/constants/theme';
+
+type CharacterBubbleProps = {
+  message: string;
+};
+
+export default function CharacterBubble({ message }: CharacterBubbleProps) {
+  return (
+    <View style={styles.container}>
+      <Text style={styles.message}>{message}</Text>
+      <Image source={require('@/assets/images/common/character-head.svg')} style={styles.character} />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    paddingHorizontal: 14,
+    paddingTop: 6,
+    paddingBottom: 8,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.two,
+    borderRadius: 99,
+    backgroundColor: Palette.main2,
+    // Figma의 Drop shadow (X 0, Y 2, Blur 10, Spread 0, 검정 15%)
+    boxShadow: [
+      { offsetX: 0, offsetY: 2, blurRadius: 10, spreadDistance: 0, color: Palette.blackAlpha15 },
+    ],
+  },
+  message: {
+    flex: 1,
+    color: Palette.black,
+    fontFamily: Fonts.medium,
+    fontSize: 13,
+    letterSpacing: -1,
+  },
+  character: {
+    width: 33,
+    height: 33,
+    // 상자 높이는 글자에 맞추고, 그림은 위로 살짝 튀어나오게 합니다.
+    marginTop: -14,
+    marginRight: -8,
+  },
+});

@@ -1,4 +1,5 @@
 import { Image } from 'expo-image';
+import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -59,6 +60,12 @@ export default function PreferencesScreen() {
     if (themes.includes(theme)) return setThemes(themes.filter((item) => item !== theme));
     if (theme === ANY_THEME) return setThemes([ANY_THEME]);
     setThemes([...themes.filter((item) => item !== ANY_THEME), theme]);
+  };
+
+  // 가입 화면들로 되돌아가지 않도록 스택을 비우고 홈으로 바꿉니다.
+  const goHome = () => {
+    router.dismissAll();
+    router.replace('/');
   };
 
   return (
@@ -122,11 +129,14 @@ export default function PreferencesScreen() {
 
         {/* 회원가입 화면의 버튼과 같은 높이에 놓고, 내용과 함께 스크롤합니다. */}
         <View style={styles.footer}>
-          {/* TODO: 홈 화면으로 가는 흐름과 취향 저장 API를 연결합니다. */}
-          <Pressable accessibilityRole="button" style={[styles.button, styles.skipButton]}>
+          {/* TODO: 취향 저장 API를 연결합니다. 넘어가기는 저장하지 않고 홈으로 갑니다. */}
+          <Pressable
+            accessibilityRole="button"
+            onPress={goHome}
+            style={[styles.button, styles.skipButton]}>
             <Text style={[styles.buttonText, styles.skipButtonText]}>지금은 넘어갈래요</Text>
           </Pressable>
-          <Pressable accessibilityRole="button" style={styles.button}>
+          <Pressable accessibilityRole="button" onPress={goHome} style={styles.button}>
             <Text style={styles.buttonText}>설정 완료</Text>
           </Pressable>
           <View style={styles.hintRow}>

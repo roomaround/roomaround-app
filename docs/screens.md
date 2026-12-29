@@ -15,7 +15,7 @@
 | POST_001 | 커뮤니티 (탭) | `(tabs)/community.tsx` |
 | MY_001 | 마이 (탭) | `(tabs)/my.tsx` |
 | ALR_001 | 알림 목록 | `notifications.tsx` |
-| THEME_001 | 테마 상세 / 후기 목록 / 보관함 | `themes/[themeId]/index.tsx`, `themes/[themeId]/reviews.tsx`, `bookmarks.tsx` |
+| THEME_001 | 테마 상세 / 후기 목록 / 보관함 | `(tabs)/themes/[themeId].tsx`, `themes/[themeId]/reviews.tsx`, `bookmarks.tsx` |
 | PARTY_002 | 새 파티 생성 | `parties/new.tsx` |
 | PARTY_003 | 파티 상세 | `parties/[partyId]/index.tsx` |
 | PARTY_001 | 파티 정보 수정 | `parties/[partyId]/edit.tsx` |
