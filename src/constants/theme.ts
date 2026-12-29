@@ -3,8 +3,6 @@
  * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://unistyl.es/), etc.
  */
 
-import '@/global.css';
-
 import { Platform } from 'react-native';
 
 // 테마와 상관없이 자주 쓰는 색상
@@ -25,7 +23,12 @@ export const Palette = {
   main2: '#FEF5E5',
   main3: '#FDF7F1',
   grey1: '#767676',
+  textSub: '#474747',
+  textStrong: '#383838',
   grey2: '#D9D9D9',
+  divider: '#F3F3F5',
+  grey3: '#BDBDBD',
+  wheelText: '#C4C4C4',
   sub1: '#FF2E9B',
   sub2: '#CEFF06',
   sub3: '#5F3600',
@@ -76,5 +79,7 @@ export const Spacing = {
 
 // 시안의 화면 폭
 export const DESIGN_WIDTH = 393;
+// 화면을 확대해도 시안 기준으로 이만큼의 높이는 보이게 합니다.
+export const MIN_DESIGN_HEIGHT = 640;
 export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
 export const MaxContentWidth = 800;
