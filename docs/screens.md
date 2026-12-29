@@ -19,9 +19,12 @@
 | PARTY_002 | 새 파티 생성 | `parties/new.tsx` |
 | PARTY_003 | 파티 상세 | `parties/[partyId]/index.tsx` |
 | PARTY_001 | 파티 정보 수정 | `parties/[partyId]/edit.tsx` |
-| PARTY_004 | 추천 테마 확인 | `parties/[partyId]/recommendations.tsx` |
-| PARTY_005 | 테마 투표와 결과 | `parties/[partyId]/vote.tsx` |
+| PARTY_004 | 추천 테마 확인 | `(tabs)/parties/[partyId]/recommendations.tsx` |
+| PARTY_005 | 테마 투표와 결과 | `(tabs)/parties/[partyId]/vote.tsx` |
+| PARTY_005 | 다음 탈출 결정 | `(tabs)/parties/[partyId]/decision.tsx` |
+| - | 파티원 초대 팝업 | `parties/[partyId]/invite.tsx` (투명 모달) |
 | PARTY_006 | 예약 정보 등록·수정 | `parties/[partyId]/booking.tsx` |
+| PARTY_006 | 예약 정보 수정 | `parties/[partyId]/booking-edit.tsx` |
 | PARTY_007 | 후기 등록 | `parties/[partyId]/review.tsx` |
 | PARTY_008 | 탈출 프레임 | `parties/[partyId]/frame.tsx` |
 | POST_002 / POST_003 | 게시글 작성 / 상세 | `posts/new.tsx`, `posts/[postId].tsx` |
