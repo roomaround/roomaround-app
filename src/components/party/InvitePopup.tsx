@@ -48,25 +48,25 @@ export default function InvitePopup({ visible, onClose }: InvitePopupProps) {
           ]}>
           {result ? (
             <>
-              <Text accessibilityRole="header" style={[styles.title, styles.resultTitle]}>
+              <Text maxFontSizeMultiplier={1} accessibilityRole="header" style={[styles.title, styles.resultTitle]}>
                 {RESULTS[result].title}
               </Text>
-              <Text style={styles.description}>{RESULTS[result].description}</Text>
+              <Text maxFontSizeMultiplier={1} style={styles.description}>{RESULTS[result].description}</Text>
               <Pressable accessibilityRole="button" onPress={onClose} style={styles.confirmButton}>
-                <Text style={styles.acceptText}>확인</Text>
+                <Text maxFontSizeMultiplier={1} style={styles.acceptText}>확인</Text>
               </Pressable>
             </>
           ) : (
             <>
               <Image source={require('@/assets/images/alram/mail-icon.svg')} style={styles.mailIcon} />
               {/* TODO: 파티 API를 연결하면 파티 이름과 멤버로 바꿉니다. */}
-              <Text accessibilityRole="header" style={styles.title}>
+              <Text maxFontSizeMultiplier={1} accessibilityRole="header" style={styles.title}>
                 {'‘주연이따랑해’ 파티에\n초대되었습니다.'}
               </Text>
-              <Text style={styles.memberLabel}>파티 멤버</Text>
+              <Text maxFontSizeMultiplier={1} style={styles.memberLabel}>파티 멤버</Text>
               <View style={styles.memberRow}>
                 <ProfileStack size={27} />
-                <Text numberOfLines={1} style={styles.memberNames}>
+                <Text maxFontSizeMultiplier={1} numberOfLines={1} style={styles.memberNames}>
                   김뫄뫄, 이뫄뫄... 외 2명
                 </Text>
               </View>
