@@ -1,12 +1,11 @@
 import { Image } from 'expo-image';
 import { useState } from 'react';
-import { Modal, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import ProfileStack from '@/components/common/ProfileStack';
 import { Fonts, Palette, Spacing } from '@/constants/theme';
+import { useDesignScale } from '@/hooks/useDesignScale';
 
-// 시안의 화면 폭
-const DESIGN_WIDTH = 393;
 // TODO: 파티 API를 연결하면 닉네임과 파티 이름을 응답 값으로 바꿉니다.
 const RESULTS = {
   declined: {
@@ -25,7 +24,7 @@ type InvitePopupProps = {
 };
 
 export default function InvitePopup({ visible, onClose }: InvitePopupProps) {
-  const { width } = useWindowDimensions();
+  const scale = useDesignScale();
   // Modal을 연달아 여닫으면 iOS에서 안 뜰 수 있어, 한 Modal 안에서 내용을 바꿉니다.
   const [result, setResult] = useState<keyof typeof RESULTS | null>(null);
 
@@ -45,7 +44,7 @@ export default function InvitePopup({ visible, onClose }: InvitePopupProps) {
           style={[
             styles.card,
             result && styles.resultCard,
-            { transform: [{ scale: width / DESIGN_WIDTH }] },
+            { transform: [{ scale }] },
           ]}>
           {result ? (
             <>
@@ -77,13 +76,13 @@ export default function InvitePopup({ visible, onClose }: InvitePopupProps) {
                   accessibilityRole="button"
                   onPress={() => setResult('declined')}
                   style={styles.button}>
-                  <Text style={styles.declineText}>거절하기</Text>
+                  <Text maxFontSizeMultiplier={1} style={styles.declineText}>거절하기</Text>
                 </Pressable>
                 <Pressable
                   accessibilityRole="button"
                   onPress={() => setResult('accepted')}
                   style={[styles.button, styles.acceptButton]}>
-                  <Text style={styles.acceptText}>수락하기</Text>
+                  <Text maxFontSizeMultiplier={1} style={styles.acceptText}>수락하기</Text>
                 </Pressable>
               </View>
             </>
