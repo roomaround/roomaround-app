@@ -5,6 +5,7 @@ import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } fr
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import MoreButton from '@/components/common/MoreButton';
+import ProfileStack from '@/components/common/ProfileStack';
 import ThemeCard from '@/components/common/ThemeCard';
 import RecruitingParty from '@/components/home/RecruitingParty';
 import { Fonts, Palette, Spacing } from '@/constants/theme';
@@ -19,13 +20,6 @@ const TRIANGLE_WIDTH = 27;
 const ALARM_BOX_WIDTH = 67;
 // TODO: 알림 API를 연결하면 최신 알림 문구로 바꿉니다.
 const NOTICE = '내 동행 모집글에 무무님이 신청을 보냈어요. 신청을 확인해보세요';
-// TODO: 파티 API를 연결하면 참여자 프로필로 바꿉니다.
-const PROFILES = [
-  require('@/assets/images/login/profile1.svg'),
-  require('@/assets/images/login/profile2.svg'),
-  require('@/assets/images/login/profile3.svg'),
-  require('@/assets/images/login/profile4.svg'),
-];
 
 // TODO: 추천 테마 API를 연결하면 바꿉니다.
 const RECOMMENDED_THEMES = [
@@ -144,11 +138,7 @@ export default function HomeScreen() {
                 {/* TODO: 파티 API를 연결하면 파티 이름으로 바꿉니다. */}
                 <Text maxFontSizeMultiplier={1} style={styles.partyName}>토요일 탈출단</Text>
                 <View style={styles.memberRow}>
-                  {PROFILES.map((source, index) => (
-                    <View key={index} style={[styles.profile, index > 0 && styles.profileOverlap]}>
-                      <Image source={source} style={styles.profileImage} />
-                    </View>
-                  ))}
+                  <ProfileStack size={25} />
                   {/* TODO: 파티 정보 수정 화면을 만들면 연결합니다. */}
                   <Pressable accessibilityRole="button" hitSlop={Spacing.three} style={styles.editButton}>
                     <Image source={require('@/assets/images/home/edit.svg')} style={styles.editIcon} />
@@ -414,22 +404,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     bottom: 20,
-  },
-  profile: {
-    borderWidth: 2,
-    borderColor: Palette.white,
-    borderRadius: 99,
-    // Figma의 Drop shadow (X 0, Y 2, Blur 4, Spread 0, 검정 25%)
-    boxShadow: [
-      { offsetX: 0, offsetY: 2, blurRadius: 4, spreadDistance: 0, color: Palette.blackAlpha25 },
-    ],
-  },
-  profileOverlap: {
-    marginLeft: -8,
-  },
-  profileImage: {
-    width: 25,
-    height: 25,
   },
   editButton: {
     marginLeft: 7,
