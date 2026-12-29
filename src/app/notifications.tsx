@@ -139,7 +139,8 @@ const styles = StyleSheet.create({
   },
   content: {
     width: DESIGN_WIDTH,
-    transformOrigin: 'top left',
+    alignSelf: 'center',
+    transformOrigin: 'top',
   },
   header: {
     flexDirection: 'row',

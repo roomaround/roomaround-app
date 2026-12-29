@@ -25,7 +25,12 @@ export default function RootLayout() {
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <SplashOverlay />
-      <Stack screenOptions={{ headerShown: false }} />
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen
+          name="parties/[partyId]/invite"
+          options={{ presentation: 'transparentModal', animation: 'fade' }}
+        />
+      </Stack>
     </ThemeProvider>
   );
 }

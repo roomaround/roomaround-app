@@ -14,11 +14,13 @@ type TabHeaderProps = {
   title: string;
   description: string;
   icon: ImageProps['source'];
+  // 아이콘을 기울일 때 씁니다.
+  iconStyle?: ImageProps['style'];
   // 사각형 바깥, 화면 맨 오른쪽 위에 두는 버튼
   action?: ReactNode;
 };
 
-export default function TabHeader({ title, description, icon, action }: TabHeaderProps) {
+export default function TabHeader({ title, description, icon, iconStyle, action }: TabHeaderProps) {
   const insets = useSafeAreaInsets();
   const scale = useDesignScale();
 
@@ -31,7 +33,7 @@ export default function TabHeader({ title, description, icon, action }: TabHeade
           <Text accessibilityRole="header" maxFontSizeMultiplier={1} style={styles.title}>
             {title}
           </Text>
-          <Image source={icon} style={styles.icon} />
+          <Image source={icon} contentFit="contain" style={[styles.icon, iconStyle]} />
         </View>
         <Text
           numberOfLines={1}

@@ -4,7 +4,7 @@
 
 ## 프로젝트 개요
 - 방방곳곳. 방탈출 테마 탐색, 파티 모집, 테마 투표, 예약 등록, 후기와 기록까지 이어 주는 모바일 앱이다.
-- **Android와 iOS를 하나의 코드로 함께 개발한다.** 웹은 대상이 아니다. 템플릿에 남은 `*.web.tsx`, `global.css`를 참고해 웹 전용 코드를 새로 만들지 않는다.
+- **Android와 iOS를 하나의 코드로 함께 개발한다.** 웹은 대상이 아니다. `*.web.tsx` 같은 웹 전용 코드를 만들지 않는다.
 - 과한 추상화보다 동작하는 단순한 구현을 우선한다.
 - 레포가 공개되어 있다. 기능명세 원문, 비공개 링크, 사용자 데이터, 인증 정보를 코드·주석·PR에 넣지 않는다.
 
@@ -30,7 +30,6 @@ npx tsc --noEmit         # 타입 검사
 npm run lint             # ESLint 검사
 npm run lint -- --fix    # ESLint 자동 수정
 ```
-- 새로 클론한 직후 `tsc`가 CSS import 오류를 내면 `npm start`를 한 번 실행한다. Git에 올리지 않는 `expo-env.d.ts`가 이때 생성된다.
 - 타입 오류를 `any`, `@ts-ignore`로, lint 오류를 `eslint-disable`로 덮지 않는다. 불가피하면 이유를 주석으로 남긴다.
 - 화면을 바꿨다면 Android와 iOS에서 모두 확인한다. 한쪽만 확인했다면 확인하지 못한 플랫폼을 PR에 적는다.
 
@@ -80,7 +79,6 @@ ISSUE 생성 → `feat/{ISSUE_NUMBER}` 브랜치 생성 → 작업 → PR 생성
 - 그 외 변수/함수: `lowerCamelCase`
 - 컴포넌트, 타입과 컴포넌트 파일명: `PascalCase` (예: `ThemeCard.tsx`)
 - 훅 파일명: `useParty.ts`, 라우트 파일명: 소문자 `kebab-case` (URL이 된다)
-- 템플릿의 `kebab-case` 컴포넌트 파일은 예시 코드이므로 따라 하지 않는다.
 - 들여쓰기는 스페이스 2칸, 문자열은 작은따옴표를 쓴다.
 
 ### 언어
@@ -96,8 +94,7 @@ ISSUE 생성 → `feat/{ISSUE_NUMBER}` 브랜치 생성 → 작업 → PR 생성
 ```tsx
 import { Pressable, StyleSheet, Text } from 'react-native';
 
-import { Spacing } from '@/constants/theme';
-import { useTheme } from '@/hooks/use-theme';
+import { Fonts, Palette, Spacing } from '@/constants/theme';
 
 type VoteButtonProps = {
   disabled: boolean;
@@ -105,16 +102,14 @@ type VoteButtonProps = {
 };
 
 export default function VoteButton({ disabled, onVote }: VoteButtonProps) {
-  const theme = useTheme();
-
   // 투표를 제출한 뒤에는 다시 누를 수 없습니다.
   return (
     <Pressable
       accessibilityRole="button"
       disabled={disabled}
       onPress={onVote}
-      style={[styles.button, { backgroundColor: theme.backgroundElement }]}>
-      <Text style={{ color: theme.text }}>테마 투표하기</Text>
+      style={styles.button}>
+      <Text style={styles.label}>테마 투표하기</Text>
     </Pressable>
   );
 }
@@ -123,12 +118,17 @@ const styles = StyleSheet.create({
   button: {
     padding: Spacing.three,
     alignItems: 'center',
+    backgroundColor: Palette.main1,
+  },
+  label: {
+    color: Palette.white,
+    fontFamily: Fonts.semiBold,
   },
 });
 ```
 
 ### 스타일
-- `StyleSheet.create`를 파일 맨 아래에 둔다. 정적 값을 인라인 `style={{}}`로 쓰지 않는다. 런타임에 정해지는 값(테마 색상, 좌표)만 인라인으로 쓴다.
+- `StyleSheet.create`를 파일 맨 아래에 둔다. 정적 값을 인라인 `style={{}}`로 쓰지 않는다. 런타임에 정해지는 값(좌표, 화면 배율)만 인라인으로 쓴다.
 - 색상·간격·폰트는 `src/constants/theme.ts`에서 가져온다. 필요한 값이 없으면 거기에 추가하고, 화면에 색상 코드나 매직 넘버를 직접 쓰지 않는다.
 - 화면 크기를 고정값으로 가정하지 않는다. `flex`를 쓰고, 크기가 필요하면 `useWindowDimensions()`를 쓴다.
 
