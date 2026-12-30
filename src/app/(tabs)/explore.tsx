@@ -8,6 +8,7 @@ import {
   StyleSheet,
   Text,
   TextInput,
+  useWindowDimensions,
   View,
 } from 'react-native';
 
@@ -18,19 +19,20 @@ import ThemeCard from '@/components/common/ThemeCard';
 import BookmarkButton from '@/components/theme/BookmarkButton';
 import FilterBar from '@/components/theme/FilterBar';
 import PuzzleGrid from '@/components/theme/PuzzleGrid';
-import { DESIGN_WIDTH, Fonts, Palette, Spacing } from '@/constants/theme';
+import { Fonts, Palette, Spacing } from '@/constants/theme';
 import { useDesignScale } from '@/hooks/useDesignScale';
 import { MOCK_THEMES } from '@/mocks/themes';
 
 const SEARCH_BAR_HEIGHT = 40;
 // background.svg(393x1616)를 시안 폭에 그렸을 때의 높이
 const BACKGROUND_HEIGHT = 1616;
-// 양옆 여백과 가운데 간격을 뺀 폭에 두 개씩 놓습니다.
-const CARD_WIDTH = (DESIGN_WIDTH - Spacing.four * 2 - Spacing.two) / 2;
 
 export default function ExploreScreen() {
   // 홈 화면처럼 시안 폭으로 배치한 내용을 기기 폭에 맞춰 확대·축소합니다.
   const scale = useDesignScale();
+  const { width } = useWindowDimensions();
+  // 양옆 여백과 가운데 간격을 뺀 폭에 두 개씩 놓습니다.
+  const cardWidth = (width / scale - Spacing.four * 2 - Spacing.two) / 2;
   const [filters, setFilters] = useState<string[]>([]);
   const [query, setQuery] = useState('');
   const isSearching = filters.length > 0 || query.trim().length > 0;
@@ -127,8 +129,13 @@ export default function ExploreScreen() {
   return (
     <View style={styles.container}>
       <StatusBar style="dark" />
-      {/* 축소·확대한 뒤에도 화면 밑까지 닿도록 높이를 배율만큼 거꾸로 줍니다. */}
-      <View style={[styles.content, { height: `${100 / scale}%`, transform: [{ scale }] }]}>
+      {/* 축소·확대한 뒤에도 화면 끝까지 닿도록 폭과 높이를 배율만큼 거꾸로 줍니다.
+          폴더블처럼 넓은 화면에서도 제목 상자가 왼쪽 끝에 붙습니다. */}
+      <View
+        style={[
+          styles.content,
+          { width: `${100 / scale}%`, height: `${100 / scale}%`, transform: [{ scale }] },
+        ]}>
         <FlatList
           data={results}
           numColumns={2}
@@ -142,7 +149,7 @@ export default function ExploreScreen() {
             ) : undefined
           }
           renderItem={({ item }) => (
-            <View style={styles.card}>
+            <View style={{ width: cardWidth }}>
               <ThemeCard
                 {...item}
                 posterRatio={169 / 214}
@@ -171,7 +178,6 @@ const styles = StyleSheet.create({
     backgroundColor: Palette.white,
   },
   content: {
-    width: DESIGN_WIDTH,
     alignSelf: 'center',
     transformOrigin: 'top',
   },
@@ -191,9 +197,6 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     height: BACKGROUND_HEIGHT,
-  },
-  card: {
-    width: CARD_WIDTH,
   },
   bubble: {
     marginTop: 17,

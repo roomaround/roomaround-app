@@ -1,16 +1,15 @@
-import { Image } from 'expo-image';
 import { Fragment, useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import Animated, { ZoomIn } from 'react-native-reanimated';
+import { StyleSheet, Text, TextInput, View } from 'react-native';
 
-import ChipGroup, { ANY_OPTION } from '@/components/party/ChipGroup';
+import ChipGroup from '@/components/party/ChipGroup';
 import DateWheel from '@/components/party/DateWheel';
+import MemberCountField from '@/components/party/MemberCountField';
 import PartyButton from '@/components/party/PartyButton';
 import PartyCreated from '@/components/party/PartyCreated';
 import SheetLayout from '@/components/party/SheetLayout';
+import { ANY_OPTION, REGION_ROWS, THEME_ROWS } from '@/constants/preferences';
 import { Fonts, Palette, Spacing } from '@/constants/theme';
 
-const MIN_MEMBER_COUNT = 1;
 const FIELDS = [
   { key: 'name', label: '파티 이름을 설정해 주세요', placeholder: '파티 이름을 입력해 주세요' },
   {
@@ -23,18 +22,12 @@ const PREFERENCES = [
   {
     key: 'regions',
     title: '선호하는 지역을 선택해 주세요',
-    rows: [
-      [ANY_OPTION, '서울', '경기', '인천', '부산'],
-      ['대구', '대전', '제주'],
-    ],
+    rows: REGION_ROWS,
   },
   {
     key: 'themes',
     title: '함께 탈출하고 싶은 테마를 선택해 주세요',
-    rows: [
-      [ANY_OPTION, '모험', '공포', '감성', '판타지'],
-      ['SF', '스릴러'],
-    ],
+    rows: THEME_ROWS,
   },
   {
     key: 'difficulties',
@@ -46,10 +39,7 @@ const PREFERENCES = [
 // TODO: 파티 생성 API를 연결하면 입력값을 보냅니다.
 export default function NewPartyScreen() {
   const [form, setForm] = useState({ name: '', description: '' });
-  // TODO: 최대 인원이 정해지면 더하기를 막습니다.
-  const [memberCount, setMemberCount] = useState(MIN_MEMBER_COUNT);
-  const [isCountOpen, setIsCountOpen] = useState(true);
-  const isMin = memberCount === MIN_MEMBER_COUNT;
+  const [memberCount, setMemberCount] = useState(1);
   const [schedule, setSchedule] = useState(() => {
     const now = new Date();
     return { month: now.getMonth() + 1, day: now.getDate(), hour: now.getHours() };
@@ -97,48 +87,7 @@ export default function NewPartyScreen() {
         ))}
 
         <View>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={`함께 탈출할 인원을 선택해 주세요, ${memberCount}명`}
-            accessibilityState={{ expanded: isCountOpen }}
-            hitSlop={Spacing.three}
-            onPress={() => setIsCountOpen(!isCountOpen)}
-            style={styles.countHeader}>
-            <Text maxFontSizeMultiplier={1} style={[styles.label, styles.countLabel]}>함께 탈출할 인원을 선택해 주세요</Text>
-            <Text maxFontSizeMultiplier={1} style={styles.count}>{memberCount}명</Text>
-            <Image
-              source={require('@/assets/images/party/chevron-up.svg')}
-              style={[styles.icon, !isCountOpen && styles.chevronClosed]}
-            />
-          </Pressable>
-          {isCountOpen && (
-            <View style={styles.stepper}>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="인원 줄이기"
-                disabled={isMin}
-                hitSlop={Spacing.three}
-                onPress={() => setMemberCount(memberCount - 1)}
-                style={isMin && styles.stepDisabled}>
-                <Image source={require('@/assets/images/party/minus.svg')} style={styles.icon} />
-              </Pressable>
-              {/* key가 바뀌면 새로 그려지면서 애니메이션이 실행됩니다. */}
-              <Animated.Text
-                maxFontSizeMultiplier={1}
-                key={memberCount}
-                entering={ZoomIn.duration(200)}
-                style={styles.count}>
-                {memberCount}
-              </Animated.Text>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="인원 늘리기"
-                hitSlop={Spacing.three}
-                onPress={() => setMemberCount(memberCount + 1)}>
-                <Image source={require('@/assets/images/party/plus-g.svg')} style={styles.icon} />
-              </Pressable>
-            </View>
-          )}
+          <MemberCountField value={memberCount} onChange={setMemberCount} />
           <View style={[styles.line, styles.divider]} />
         </View>
 
@@ -187,41 +136,6 @@ const styles = StyleSheet.create({
     color: Palette.black,
     fontFamily: Fonts.regular,
     fontSize: 15,
-  },
-  countHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: Spacing.one,
-  },
-  countLabel: {
-    flex: 1,
-  },
-  count: {
-    color: Palette.main1,
-    fontFamily: Fonts.bold,
-    fontSize: 18,
-  },
-  icon: {
-    width: 24,
-    height: 24,
-  },
-  chevronClosed: {
-    transform: [{ rotate: '180deg' }],
-  },
-  // 입력창과 같은 테두리
-  stepper: {
-    marginTop: 12,
-    paddingVertical: 14,
-    borderWidth: 1,
-    borderColor: Palette.grey2,
-    borderRadius: 16,
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    gap: 48,
-  },
-  stepDisabled: {
-    opacity: 0.3,
   },
   // 본문 여백을 되돌려 화면 양 끝까지 긋습니다.
   line: {
