@@ -1,8 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { ANY_OPTION } from '@/constants/preferences';
 import { Fonts, Palette, Spacing } from '@/constants/theme';
-
-export const ANY_OPTION = '상관 없음';
 
 type ChipGroupProps = {
   title: string;

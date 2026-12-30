@@ -1,4 +1,4 @@
-import { Image } from 'expo-image';
+import { Image, type ImageProps } from 'expo-image';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Fonts, Palette, Spacing } from '@/constants/theme';
@@ -7,14 +7,20 @@ type CharacterBubbleProps = {
   message: string;
   // 글 앞에 느낌표 아이콘을 붙입니다.
   alert?: boolean;
+  // 기본 캐릭터 대신 보여줄 그림
+  character?: ImageProps['source'];
 };
 
-export default function CharacterBubble({ message, alert }: CharacterBubbleProps) {
+export default function CharacterBubble({
+  message,
+  alert,
+  character = require('@/assets/images/common/character-head.svg'),
+}: CharacterBubbleProps) {
   return (
     <View style={styles.container}>
       {alert && <Image source={require('@/assets/images/party/alert.svg')} style={styles.alert} />}
       <Text maxFontSizeMultiplier={1} style={styles.message}>{message}</Text>
-      <Image source={require('@/assets/images/common/character-head.svg')} style={styles.character} />
+      <Image source={character} style={styles.character} />
     </View>
   );
 }

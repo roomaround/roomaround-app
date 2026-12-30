@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import SavePopup from '@/components/theme/SavePopup';
+import SavePopup from '@/components/common/SavePopup';
 import { Fonts, Palette, Spacing } from '@/constants/theme';
 import { toggleBookmark, useBookmarks } from '@/hooks/useBookmarks';
 
