@@ -9,7 +9,7 @@ import CreateButton from '@/components/common/CreateButton';
 import NoticeBar from '@/components/common/NoticeBar';
 import TabHeader from '@/components/common/TabHeader';
 import PartyCard from '@/components/party/PartyCard';
-import { DESIGN_WIDTH, Palette, Spacing } from '@/constants/theme';
+import { Palette, Spacing } from '@/constants/theme';
 import { useDesignScale } from '@/hooks/useDesignScale';
 import { useHideOnScroll } from '@/hooks/useHideOnScroll';
 import { MOCK_PARTIES } from '@/mocks/parties';
@@ -66,8 +66,13 @@ export default function MyPartyScreen() {
         source={require('@/assets/images/common/background.svg')}
         style={[styles.background, { height: BACKGROUND_HEIGHT * scale }]}
       />
-      {/* 축소·확대한 뒤에도 화면 밑까지 닿도록 높이를 배율만큼 거꾸로 줍니다. */}
-      <View style={[styles.content, { height: `${100 / scale}%`, transform: [{ scale }] }]}>
+      {/* 축소·확대한 뒤에도 화면 끝까지 닿도록 폭과 높이를 배율만큼 거꾸로 줍니다.
+          폴더블처럼 넓은 화면에서도 제목 상자가 왼쪽 끝에 붙습니다. */}
+      <View
+        style={[
+          styles.content,
+          { width: `${100 / scale}%`, height: `${100 / scale}%`, transform: [{ scale }] },
+        ]}>
         <FlatList
           data={parties}
           keyExtractor={(party) => String(party.id)}
@@ -104,7 +109,6 @@ const styles = StyleSheet.create({
     backgroundColor: Palette.white,
   },
   content: {
-    width: DESIGN_WIDTH,
     alignSelf: 'center',
     transformOrigin: 'top',
   },

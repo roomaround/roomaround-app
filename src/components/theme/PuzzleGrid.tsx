@@ -122,8 +122,10 @@ export default function PuzzleGrid({ onSelect }: PuzzleGridProps) {
 }
 
 const styles = StyleSheet.create({
+  // 화면이 시안보다 넓으면 가운데에 둡니다.
   grid: {
-    marginHorizontal: Spacing.four,
+    width: PIECE_WIDTH * 2,
+    alignSelf: 'center',
     flexDirection: 'row',
     flexWrap: 'wrap',
   },
