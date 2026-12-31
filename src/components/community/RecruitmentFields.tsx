@@ -23,7 +23,7 @@ export default function RecruitmentFields({ value, onChange }: RecruitmentFields
   return (
     <View style={styles.fields}>
       <ChipGroup
-        title="함께 탈출하고 싶은 테마를 선택해 주세요"
+        title="함께 탈출하고 싶은 장르를 선택해 주세요"
         rows={THEME_ROWS}
         selected={value.themes}
         onChange={(themes) => onChange({ ...value, themes })}
