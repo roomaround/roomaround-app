@@ -5,7 +5,7 @@ import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } fr
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import BackTab, { BACK_TAB_WIDTH } from '@/components/common/BackTab';
-import { DESIGN_WIDTH, Fonts, Palette, Spacing } from '@/constants/theme';
+import { Fonts, Palette, Spacing } from '@/constants/theme';
 import { useDesignScale } from '@/hooks/useDesignScale';
 
 type SheetLayoutProps = {
@@ -18,7 +18,7 @@ type SheetLayoutProps = {
   children: ReactNode;
 };
 
-// 예약, 파티 생성 화면이 함께 쓰는 배경, 헤더, 흰 시트, 하단 버튼
+// 예약, 파티 생성, 플레이 기록, 탈퇴 화면이 함께 쓰는 배경, 헤더, 흰 시트, 하단 버튼
 export default function SheetLayout({ title, footer, raised, hideBack, children }: SheetLayoutProps) {
   const insets = useSafeAreaInsets();
   // 홈 화면처럼 시안 폭으로 배치한 내용을 기기 폭에 맞춰 확대·축소합니다.
@@ -35,8 +35,12 @@ export default function SheetLayout({ title, footer, raised, hideBack, children 
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         style={[styles.safeArea, { marginTop: insets.top }]}>
-        {/* 축소·확대한 뒤에도 화면 밑까지 닿도록 높이를 배율만큼 거꾸로 줍니다. */}
-        <View style={[styles.content, { height: `${100 / scale}%`, transform: [{ scale }] }]}>
+        {/* 축소·확대한 뒤에도 화면 끝까지 닿도록 폭과 높이를 배율만큼 거꾸로 줍니다. */}
+        <View
+          style={[
+            styles.content,
+            { width: `${100 / scale}%`, height: `${100 / scale}%`, transform: [{ scale }] },
+          ]}>
           <View style={styles.header}>
             {/* 뒤로가기가 없어도 헤더 높이와 제목 위치는 그대로 둡니다. */}
             {hideBack ? <View style={styles.backSpace} /> : <BackTab />}
@@ -78,7 +82,6 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   content: {
-    width: DESIGN_WIDTH,
     alignSelf: 'center',
     transformOrigin: 'top',
   },

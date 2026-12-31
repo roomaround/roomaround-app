@@ -2,8 +2,8 @@ import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 
-import PartyButton from '@/components/party/PartyButton';
-import SheetLayout from '@/components/party/SheetLayout';
+import PartyButton from '@/components/common/PartyButton';
+import SheetLayout from '@/components/common/SheetLayout';
 import { Fonts, Palette, Spacing } from '@/constants/theme';
 
 // 파티를 만든 뒤에 보여주는 화면

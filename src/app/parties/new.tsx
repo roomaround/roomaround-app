@@ -4,9 +4,9 @@ import { StyleSheet, Text, TextInput, View } from 'react-native';
 import ChipGroup from '@/components/party/ChipGroup';
 import DateWheel from '@/components/party/DateWheel';
 import MemberCountField from '@/components/party/MemberCountField';
-import PartyButton from '@/components/party/PartyButton';
+import PartyButton from '@/components/common/PartyButton';
 import PartyCreated from '@/components/party/PartyCreated';
-import SheetLayout from '@/components/party/SheetLayout';
+import SheetLayout from '@/components/common/SheetLayout';
 import { ANY_OPTION, REGION_ROWS, THEME_ROWS } from '@/constants/preferences';
 import { Fonts, Palette, Spacing } from '@/constants/theme';
 
@@ -26,7 +26,7 @@ const PREFERENCES = [
   },
   {
     key: 'themes',
-    title: '함께 탈출하고 싶은 테마를 선택해 주세요',
+    title: '함께 탈출하고 싶은 장르를 선택해 주세요',
     rows: THEME_ROWS,
   },
   {

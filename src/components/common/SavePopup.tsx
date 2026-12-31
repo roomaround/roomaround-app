@@ -3,6 +3,7 @@ import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { Keyframe } from 'react-native-reanimated';
 
 import { Fonts, Palette, Spacing } from '@/constants/theme';
+import { useDesignScale } from '@/hooks/useDesignScale';
 
 const AUTO_CLOSE_MS = 1500;
 // 살짝 작게 시작해 한 번만 넘쳤다가 제자리에 옵니다.
@@ -19,6 +20,9 @@ type SavePopupProps = {
 };
 
 export default function SavePopup({ message, onClose }: SavePopupProps) {
+  // 뒤에 있는 화면과 같은 배율로 확대·축소합니다.
+  const scale = useDesignScale();
+
   // onClose는 React Compiler가 고정해 주므로, 문구가 바뀔 때만 타이머를 다시 겁니다.
   useEffect(() => {
     if (!message) return;
@@ -28,7 +32,11 @@ export default function SavePopup({ message, onClose }: SavePopupProps) {
 
   return (
     <Modal visible={message !== null} transparent animationType="fade" onRequestClose={onClose}>
-      <View style={styles.center}>
+      <View
+        style={[
+          styles.center,
+          { width: `${100 / scale}%`, height: `${100 / scale}%`, transform: [{ scale }] },
+        ]}>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="닫기"
@@ -47,7 +55,8 @@ export default function SavePopup({ message, onClose }: SavePopupProps) {
 
 const styles = StyleSheet.create({
   center: {
-    flex: 1,
+    alignSelf: 'center',
+    transformOrigin: 'top',
     justifyContent: 'center',
     paddingHorizontal: Spacing.four,
   },

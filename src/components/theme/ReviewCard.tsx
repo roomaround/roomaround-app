@@ -2,6 +2,7 @@ import { Image } from 'expo-image';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import Avatar from '@/components/common/Avatar';
 import { Fonts, Palette, Spacing } from '@/constants/theme';
 import type { Review } from '@/mocks/reviews';
 
@@ -15,17 +16,12 @@ type ReviewCardProps = {
 export default function ReviewCard({ review }: ReviewCardProps) {
   const [expanded, setExpanded] = useState(false);
   const [overflowing, setOverflowing] = useState(false);
-  const { nickname, time, rating, title, content } = review;
+  const { nickname, time, rating, title, content, profileId } = review;
 
   return (
     <View>
       <View style={styles.writer}>
-        <View style={styles.avatar}>
-          <Image
-            source={require('@/assets/images/theme/character-wink.svg')}
-            style={styles.avatarImage}
-          />
-        </View>
+        <Avatar size={46} profileId={profileId} />
         <View>
           <Text style={styles.nickname}>{nickname}</Text>
           <Text style={styles.time}>{time}</Text>
@@ -77,21 +73,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.two,
-  },
-  avatar: {
-    width: 46,
-    height: 46,
-    borderRadius: 23,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: Palette.white,
-    boxShadow: [
-      { offsetX: 0, offsetY: 2, blurRadius: 4, spreadDistance: 0, color: Palette.blackAlpha15 },
-    ],
-  },
-  avatarImage: {
-    width: 30,
-    height: 30,
   },
   nickname: {
     color: Palette.black,

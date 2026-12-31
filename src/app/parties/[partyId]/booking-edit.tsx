@@ -3,8 +3,8 @@ import { useState } from 'react';
 import { StyleSheet, Text, TextInput, View } from 'react-native';
 
 import BookingCard from '@/components/party/BookingCard';
-import SheetLayout from '@/components/party/SheetLayout';
-import PartyButton from '@/components/party/PartyButton';
+import SheetLayout from '@/components/common/SheetLayout';
+import PartyButton from '@/components/common/PartyButton';
 import { Fonts, Palette, Spacing } from '@/constants/theme';
 import { saveBooking, useBooking } from '@/mocks/booking';
 

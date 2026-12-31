@@ -6,17 +6,12 @@ import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import BackHeader from '@/components/common/BackHeader';
+import { PROFILES } from '@/components/common/ProfileStack';
 import { Fonts, Palette, Spacing } from '@/constants/theme';
+import { setMyNickname, setMyProfileId } from '@/hooks/useProfileId';
 
 const SCREEN_PADDING = 21;
 const LOGIN_ROW_HEIGHT = 28;
-
-const PROFILES = [
-  { id: 1, source: require('@/assets/images/login/profile1.svg') },
-  { id: 2, source: require('@/assets/images/login/profile2.svg') },
-  { id: 3, source: require('@/assets/images/login/profile3.svg') },
-  { id: 4, source: require('@/assets/images/login/profile4.svg') },
-];
 
 const TERMS = [
   { id: 'service', tag: '[필수]', title: '서비스 이용약관', tagColor: Palette.main1 },
@@ -108,18 +103,21 @@ export default function SignupScreen() {
         <View style={styles.profileField}>
           <Text style={styles.label}>프로필을 골라주세요</Text>
           <View accessibilityRole="radiogroup" style={styles.profiles}>
-            {PROFILES.map(({ id, source }) => (
-              <Pressable
-                key={id}
-                accessibilityRole="radio"
-                accessibilityLabel={`프로필 ${id}`}
-                accessibilityState={{ checked: profileId === id }}
-                onPress={() => setProfileId(id)}
-                style={styles.profile}>
-                <Image source={source} style={styles.profileImage} />
-                {profileId === id && <View style={styles.selectedRing} />}
-              </Pressable>
-            ))}
+            {PROFILES.map((source, index) => {
+              const id = index + 1;
+              return (
+                <Pressable
+                  key={id}
+                  accessibilityRole="radio"
+                  accessibilityLabel={`프로필 ${id}`}
+                  accessibilityState={{ checked: profileId === id }}
+                  onPress={() => setProfileId(id)}
+                  style={styles.profile}>
+                  <Image source={source} style={styles.profileImage} />
+                  {profileId === id && <View style={styles.selectedRing} />}
+                </Pressable>
+              );
+            })}
           </View>
         </View>
 
@@ -195,7 +193,11 @@ export default function SignupScreen() {
             accessibilityRole="button"
             disabled={!canSubmit}
             // TODO: 회원가입 API를 연결하면 성공한 뒤에 이동합니다.
-            onPress={() => router.push('/preferences')}
+            onPress={() => {
+              if (profileId !== null) setMyProfileId(profileId);
+              setMyNickname(nickname.trim());
+              router.push('/preferences');
+            }}
             style={[styles.signupButton, !canSubmit && styles.signupButtonDisabled]}>
             <Text style={[styles.signupButtonText, !canSubmit && styles.signupButtonTextDisabled]}>
               회원가입
