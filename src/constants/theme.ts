@@ -35,6 +35,7 @@ export const Palette = {
   sub1: '#FF2E9B',
   sub2: '#CEFF06',
   sub3: '#5F3600',
+  yellow: '#FEC90C',
 } as const;
 
 export const Colors = {

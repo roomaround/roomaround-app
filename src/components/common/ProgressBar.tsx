@@ -6,16 +6,23 @@ type ProgressBarProps = {
   // 0~1
   ratio: number;
   label: string;
+  trackColor?: string;
+  fillColor?: string;
 };
 
-export default function ProgressBar({ ratio, label }: ProgressBarProps) {
+export default function ProgressBar({
+  ratio,
+  label,
+  trackColor = Palette.grey2,
+  fillColor = Palette.sub1,
+}: ProgressBarProps) {
   return (
     <View
       accessible
       accessibilityRole="progressbar"
       accessibilityLabel={label}
-      style={styles.track}>
-      <View style={[styles.fill, { width: `${ratio * 100}%` }]} />
+      style={[styles.track, { backgroundColor: trackColor }]}>
+      <View style={[styles.fill, { width: `${ratio * 100}%`, backgroundColor: fillColor }]} />
     </View>
   );
 }
@@ -24,11 +31,9 @@ const styles = StyleSheet.create({
   track: {
     height: 8,
     borderRadius: 99,
-    backgroundColor: Palette.grey2,
   },
   fill: {
     height: 8,
     borderRadius: 99,
-    backgroundColor: Palette.sub1,
   },
 });
