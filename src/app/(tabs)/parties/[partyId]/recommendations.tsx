@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { PROFILES } from '@/components/common/ProfileStack';
-import PartyButton from '@/components/party/PartyButton';
+import PartyButton from '@/components/common/PartyButton';
 import PartyScreen from '@/components/party/PartyScreen';
 import ThemeVoteList from '@/components/party/ThemeVoteList';
 import { Fonts, Palette, Spacing } from '@/constants/theme';

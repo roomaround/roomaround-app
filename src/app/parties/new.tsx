@@ -4,9 +4,9 @@ import { StyleSheet, Text, TextInput, View } from 'react-native';
 import ChipGroup from '@/components/party/ChipGroup';
 import DateWheel from '@/components/party/DateWheel';
 import MemberCountField from '@/components/party/MemberCountField';
-import PartyButton from '@/components/party/PartyButton';
+import PartyButton from '@/components/common/PartyButton';
 import PartyCreated from '@/components/party/PartyCreated';
-import SheetLayout from '@/components/party/SheetLayout';
+import SheetLayout from '@/components/common/SheetLayout';
 import { ANY_OPTION, REGION_ROWS, THEME_ROWS } from '@/constants/preferences';
 import { Fonts, Palette, Spacing } from '@/constants/theme';
 

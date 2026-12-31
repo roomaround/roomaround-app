@@ -3,7 +3,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { PROFILES } from '@/components/common/ProfileStack';
-import PartyButton from '@/components/party/PartyButton';
+import PartyButton from '@/components/common/PartyButton';
 import PartyScreen from '@/components/party/PartyScreen';
 import { Fonts, Palette, Spacing } from '@/constants/theme';
 
