@@ -2,12 +2,13 @@ import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
-import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { FlatList, StyleSheet, Text, View } from 'react-native';
 
 import AlarmButton from '@/components/common/AlarmButton';
 import CharacterBubble from '@/components/common/CharacterBubble';
 import CreateButton from '@/components/common/CreateButton';
 import TabHeader from '@/components/common/TabHeader';
+import UnderlineTabs from '@/components/common/UnderlineTabs';
 import CategoryChips from '@/components/community/CategoryChips';
 import PostCard from '@/components/community/PostCard';
 import { Fonts, Palette, Spacing } from '@/constants/theme';
@@ -55,17 +56,8 @@ export default function CommunityScreen() {
         />
       </View>
       <View style={styles.sheetTop}>
-        <View accessibilityRole="tablist" style={styles.tabs}>
-          {TABS.map((item) => (
-            <Pressable
-              key={item}
-              accessibilityRole="tab"
-              accessibilityState={{ selected: tab === item }}
-              onPress={() => setTab(item)}
-              style={[styles.tab, tab === item && styles.tabSelected]}>
-              <Text maxFontSizeMultiplier={1} style={styles.tabText}>{item}</Text>
-            </Pressable>
-          ))}
+        <View style={styles.tabs}>
+          <UnderlineTabs tabs={TABS} selected={tab} onSelect={setTab} />
         </View>
         <View style={styles.chips}>
           <CategoryChips
@@ -175,22 +167,6 @@ const styles = StyleSheet.create({
   // 두 버튼의 안쪽 여백(55)이 흰색 영역의 양옆 여백보다 넓게 필요합니다.
   tabs: {
     marginHorizontal: -Spacing.four,
-    flexDirection: 'row',
-    justifyContent: 'center',
-  },
-  tab: {
-    paddingHorizontal: 55,
-    paddingVertical: 10,
-    borderBottomWidth: 2,
-    borderBottomColor: 'transparent',
-  },
-  tabSelected: {
-    borderBottomColor: Palette.main1,
-  },
-  tabText: {
-    color: Palette.sub3,
-    fontFamily: Fonts.bold,
-    fontSize: 16,
   },
   chips: {
     marginTop: 12,
