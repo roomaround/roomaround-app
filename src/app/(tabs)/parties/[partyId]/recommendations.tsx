@@ -45,10 +45,6 @@ export default function PartyRecommendationsScreen() {
         <Text maxFontSizeMultiplier={1} accessibilityRole="header" style={styles.sectionTitle}>
           방방곳곳이 추천하는 테마 TOP 3
         </Text>
-        {/* TODO: 이동할 화면이 정해지면 연결합니다. */}
-        <Pressable accessibilityRole="button" hitSlop={Spacing.three}>
-          <Text maxFontSizeMultiplier={1} style={styles.viewAll}>전체보기</Text>
-        </Pressable>
       </View>
       <View style={styles.themes}>
         <ThemeVoteList
