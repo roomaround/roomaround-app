@@ -4,7 +4,7 @@ import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import BackHeader from '@/components/common/BackHeader';
-import Avatar from '@/components/community/Avatar';
+import Avatar from '@/components/common/Avatar';
 import { DESIGN_WIDTH, Fonts, Palette, Spacing } from '@/constants/theme';
 import { useDesignScale } from '@/hooks/useDesignScale';
 import { MOCK_COMMENTS, MOCK_POSTS } from '@/mocks/posts';
@@ -32,7 +32,7 @@ export default function PostDetailScreen() {
         </Pressable>
       </View>
       <View style={styles.writer}>
-        <Avatar size={40} />
+        <Avatar size={40} profileId={post.profileId} />
         <View>
           <Text style={styles.nickname}>{post.nickname}</Text>
           <Text style={styles.time}>{post.time}</Text>
@@ -67,7 +67,7 @@ export default function PostDetailScreen() {
               ListEmptyComponent={<Text style={styles.empty}>아직 댓글이 없어요</Text>}
               renderItem={({ item }) => (
                 <View style={styles.comment}>
-                  <Avatar size={30} />
+                  <Avatar size={30} profileId={item.profileId} />
                   <View style={styles.commentTexts}>
                     <View style={styles.commentWriter}>
                       <Text style={styles.commentNickname}>{item.nickname}</Text>

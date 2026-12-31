@@ -8,12 +8,15 @@ export type Review = {
   rating: number;
   title: string;
   content: string;
+  // 작성자의 프로필 번호입니다. 내 후기는 비워 둡니다.
+  profileId?: number;
 };
 
 export const MOCK_REVIEWS: Review[] = [
   {
     id: 1,
     nickname: '탈출조아',
+    profileId: 2,
     time: '3분 전',
     rating: 4,
     title: '힌트 없이 탈출 성공했어요!',
@@ -23,6 +26,7 @@ export const MOCK_REVIEWS: Review[] = [
   {
     id: 2,
     nickname: '방탈출러',
+    profileId: 3,
     time: '1시간 전',
     rating: 5,
     title: '스토리가 정말 탄탄해요',
@@ -30,7 +34,7 @@ export const MOCK_REVIEWS: Review[] = [
   },
   {
     id: 3,
-    nickname: '초보탐험가',
+    nickname: '냔냐',
     time: '2일 전',
     rating: 3,
     title: '처음이라 조금 어려웠어요',
@@ -39,6 +43,7 @@ export const MOCK_REVIEWS: Review[] = [
   {
     id: 4,
     nickname: '주말탈출러',
+    profileId: 4,
     time: '3일 전',
     rating: 5,
     title: '연출이 기억에 남아요',
@@ -47,6 +52,7 @@ export const MOCK_REVIEWS: Review[] = [
   {
     id: 5,
     nickname: '퍼즐마스터',
+    profileId: 1,
     time: '5일 전',
     rating: 4,
     title: '문제가 알차요',
@@ -55,6 +61,7 @@ export const MOCK_REVIEWS: Review[] = [
   {
     id: 6,
     nickname: '겁쟁이',
+    profileId: 2,
     time: '1주 전',
     rating: 4,
     title: '무섭지 않아서 좋았어요',

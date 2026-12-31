@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import Avatar from '@/components/community/Avatar';
+import Avatar from '@/components/common/Avatar';
 import { Fonts, Palette, Spacing } from '@/constants/theme';
 import type { Post } from '@/mocks/posts';
 
@@ -10,7 +10,7 @@ type PostCardProps = {
 };
 
 export default function PostCard({ post }: PostCardProps) {
-  const { nickname, time, title, content, category } = post;
+  const { nickname, time, title, content, category, profileId } = post;
 
   return (
     <Pressable
@@ -18,7 +18,7 @@ export default function PostCard({ post }: PostCardProps) {
       onPress={() => router.push({ pathname: '/posts/[postId]', params: { postId: post.id } })}
       style={styles.card}>
       <View style={styles.writer}>
-        <Avatar size={40} />
+        <Avatar size={40} profileId={profileId} />
         <View>
           <Text style={styles.nickname}>{nickname}</Text>
           <Text style={styles.time}>{time}</Text>
