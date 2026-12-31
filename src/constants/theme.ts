@@ -14,6 +14,8 @@ export const Palette = {
   blackAlpha25: '#00000040',
   white: '#FFFFFF',
   red: '#FF0000',
+  danger: '#CC1000',
+  withdraw: '#EA4335',
   textMuted: '#919191',
   grey4: '#ABABAB',
   whiteAlpha85: '#FFFFFFD9',
