@@ -6,16 +6,17 @@ import Animated, { ZoomIn } from 'react-native-reanimated';
 import { Fonts, Palette, Spacing } from '@/constants/theme';
 
 const MIN_MEMBER_COUNT = 1;
+const MAX_MEMBER_COUNT = 4;
 
 type MemberCountFieldProps = {
   value: number;
   onChange: (value: number) => void;
 };
 
-// TODO: 최대 인원이 정해지면 더하기를 막습니다.
 export default function MemberCountField({ value, onChange }: MemberCountFieldProps) {
   const [isOpen, setIsOpen] = useState(true);
   const isMin = value === MIN_MEMBER_COUNT;
+  const isMax = value === MAX_MEMBER_COUNT;
 
   return (
     <View>
@@ -55,8 +56,10 @@ export default function MemberCountField({ value, onChange }: MemberCountFieldPr
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="인원 늘리기"
+            disabled={isMax}
             hitSlop={Spacing.three}
-            onPress={() => onChange(value + 1)}>
+            onPress={() => onChange(value + 1)}
+            style={isMax && styles.stepDisabled}>
             <Image source={require('@/assets/images/party/plus-g.svg')} style={styles.icon} />
           </Pressable>
         </View>
