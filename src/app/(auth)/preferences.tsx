@@ -17,6 +17,8 @@ const THEME_ROWS = [
   ['모험', 'SF', ANY_THEME],
 ];
 const LEVELS = [1, 2, 3, 4, 5];
+const DIFFICULTY_CAPTIONS = ['쉬움', '조금 쉬움', '보통', '조금 어려움', '어려움'];
+const FEAR_CAPTIONS = ['낮음', '약간 낮음', '보통', '약간 높음', '높음'];
 
 type RatingProps = {
   name: string;
@@ -24,11 +26,11 @@ type RatingProps = {
   onChange: (value: number) => void;
   onIcon: number;
   offIcon: number;
-  caption: string;
+  captions: string[];
 };
 
 // 누른 아이콘까지 모두 채웁니다.
-function Rating({ name, value, onChange, onIcon, offIcon, caption }: RatingProps) {
+function Rating({ name, value, onChange, onIcon, offIcon, captions }: RatingProps) {
   return (
     <View style={styles.rating}>
       <View accessibilityRole="radiogroup" style={styles.ratingIcons}>
@@ -36,15 +38,15 @@ function Rating({ name, value, onChange, onIcon, offIcon, caption }: RatingProps
           <Pressable
             key={level}
             accessibilityRole="radio"
-            accessibilityLabel={`${name} ${level}단계`}
+            accessibilityLabel={`${name} ${level}단계, ${captions[level - 1]}`}
             accessibilityState={{ checked: value === level }}
             onPress={() => onChange(level)}>
             <Image source={level <= value ? onIcon : offIcon} style={styles.ratingIcon} />
           </Pressable>
         ))}
       </View>
-      {/* TODO: 단계별 문구가 정해지면 선택한 단계에 맞춰 바꿉니다. */}
-      <Text style={styles.accent}>{caption}</Text>
+      {/* 아직 고르지 않았으면(0) 문구를 비워 둡니다. */}
+      <Text style={styles.accent}>{captions[value - 1]}</Text>
     </View>
   );
 }
@@ -114,7 +116,7 @@ export default function PreferencesScreen() {
           onChange={setDifficulty}
           onIcon={require('@/assets/images/login/star-y.svg')}
           offIcon={require('@/assets/images/login/star-g.svg')}
-          caption="조금 어려움"
+          captions={DIFFICULTY_CAPTIONS}
         />
 
         <Text style={[styles.question, styles.fearQuestion]}>공포도는 어느정도가 괜찮으세요?</Text>
@@ -124,7 +126,7 @@ export default function PreferencesScreen() {
           onChange={setFear}
           onIcon={require('@/assets/images/login/fear-y.svg')}
           offIcon={require('@/assets/images/login/fear-g.svg')}
-          caption="약한 공포"
+          captions={FEAR_CAPTIONS}
         />
 
         {/* 회원가입 화면의 버튼과 같은 높이에 놓고, 내용과 함께 스크롤합니다. */}
