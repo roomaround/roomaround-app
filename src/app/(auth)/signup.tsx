@@ -9,6 +9,7 @@ import BackHeader from '@/components/common/BackHeader';
 import { PROFILES } from '@/components/common/ProfileStack';
 import { Fonts, Palette, Spacing } from '@/constants/theme';
 import { setMyNickname, setMyProfileId } from '@/hooks/useProfileId';
+import { getNicknameError } from '@/utils/nickname';
 
 const SCREEN_PADDING = 21;
 const LOGIN_ROW_HEIGHT = 28;
@@ -36,9 +37,14 @@ function Checkbox({ checked, borderColor }: { checked: boolean; borderColor: str
 export default function SignupScreen() {
   const insets = useSafeAreaInsets();
   const [nickname, setNickname] = useState('');
+  const [nicknameFocused, setNicknameFocused] = useState(false);
   const [profileId, setProfileId] = useState<number | null>(null);
   const [agreedIds, setAgreedIds] = useState<string[]>([]);
   const [channelIds, setChannelIds] = useState<string[]>([]);
+  // 아직 입력하지 않았으면 오류로 보여주지 않습니다.
+  const nicknameError = nickname === '' ? null : getNicknameError(nickname);
+  // 'ㅌ'을 '탈'로 조합하는 동안에는 안내가 깜빡이지 않게 숨깁니다.
+  const isComposing = nicknameFocused && /[ㄱ-ㅎㅏ-ㅣ]$/.test(nickname);
   const allAgreed = agreedIds.length === TERMS.length;
 
   // 마케팅 수신에 동의하면 수신 방법을 하나 이상 골라야 합니다.
@@ -47,7 +53,8 @@ export default function SignupScreen() {
   // 닉네임, 프로필, 필수 약관을 모두 채워야 가입할 수 있습니다.
   const canSubmit =
     !needsChannel &&
-    nickname.trim() !== '' &&
+    nickname !== '' &&
+    !nicknameError &&
     profileId !== null &&
     TERMS.every(({ id, tag }) => tag !== '[필수]' || agreedIds.includes(id));
 
@@ -87,17 +94,24 @@ export default function SignupScreen() {
               accessibilityLabel="닉네임"
               value={nickname}
               onChangeText={setNickname}
-              placeholder="닉네임을 입력해 주세요 (2~8자)"
+              onFocus={() => setNicknameFocused(true)}
+              onBlur={() => setNicknameFocused(false)}
+              placeholder="한글 2~8자, 영문 4~16자"
               placeholderTextColor={Palette.grey1}
               autoCapitalize="none"
               autoCorrect={false}
               style={[styles.input, { fontFamily: nickname ? Fonts.regular : Fonts.light }]}
             />
-            {/* TODO: 닉네임 검증과 중복확인 API를 연결합니다. */}
+            {/* TODO: 간편 로그인을 연결하면 중복확인 API를 연결합니다. 가입 토큰이 필요합니다. */}
             <Pressable accessibilityRole="button" hitSlop={Spacing.three} style={styles.checkButton}>
               <Text style={styles.checkButtonText}>닉네임 중복확인</Text>
             </Pressable>
           </View>
+          {nicknameError && !isComposing && (
+            <Text accessibilityLiveRegion="polite" style={[styles.errorText, styles.nicknameError]}>
+              {nicknameError}
+            </Text>
+          )}
         </View>
 
         <View style={styles.profileField}>
@@ -179,7 +193,7 @@ export default function SignupScreen() {
                 })}
               </View>
               {needsChannel && (
-                <Text accessibilityLiveRegion="polite" style={styles.channelError}>
+                <Text accessibilityLiveRegion="polite" style={styles.errorText}>
                   수신 방법을 1개 이상 선택해 주세요
                 </Text>
               )}
@@ -195,7 +209,7 @@ export default function SignupScreen() {
             // TODO: 회원가입 API를 연결하면 성공한 뒤에 이동합니다.
             onPress={() => {
               if (profileId !== null) setMyProfileId(profileId);
-              setMyNickname(nickname.trim());
+              setMyNickname(nickname);
               router.push('/preferences');
             }}
             style={[styles.signupButton, !canSubmit && styles.signupButtonDisabled]}>
@@ -381,7 +395,10 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     gap: Spacing.three,
   },
-  channelError: {
+  nicknameError: {
+    marginTop: Spacing.one,
+  },
+  errorText: {
     color: Palette.main1,
     fontFamily: Fonts.medium,
     fontSize: 12,
