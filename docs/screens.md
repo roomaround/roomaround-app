@@ -8,6 +8,7 @@
 | ONB_001 | 온보딩 | `(auth)/onboarding.tsx` |
 | AUTH_001 | 로그인 | `(auth)/login.tsx` |
 | AUTH_002 | 회원가입 | `(auth)/signup.tsx` |
+| - | 약관 상세 | `(auth)/terms/[termId].tsx` |
 | TYPE_001 | 취향 설정 | `(auth)/preferences.tsx` |
 | HOME_001 | 홈 (탭) | `(tabs)/index.tsx` |
 | THEME_001 | 테마 탐색 (탭) | `(tabs)/explore.tsx` |
