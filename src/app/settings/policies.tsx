@@ -2,6 +2,7 @@ import { Image } from 'expo-image';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import PolicyText from '@/components/common/PolicyText';
 import SheetLayout from '@/components/common/SheetLayout';
 import { Fonts, Palette, Spacing } from '@/constants/theme';
 import { PRIVACY_POLICY, SERVICE_TERMS } from '@/constants/terms';
@@ -12,8 +13,6 @@ const POLICIES = [
   { title: '개인정보 처리방침', body: PRIVACY_POLICY },
   { title: '마케팅 및 광고성 정보 수신 정책', body: null },
 ];
-// 조 제목과 부칙은 굵게 보여줍니다.
-const HEADING = /^(제\d+조 |부칙$)/;
 
 export default function PoliciesScreen() {
   const [openTitle, setOpenTitle] = useState<string | null>(null);
@@ -40,11 +39,7 @@ export default function PoliciesScreen() {
                 </Pressable>
                 {expanded && body && (
                   <View style={styles.body}>
-                    {body.split('\n').map((line, lineIndex) => (
-                      <Text key={lineIndex} style={[styles.line, HEADING.test(line) && styles.heading]}>
-                        {line}
-                      </Text>
-                    ))}
+                    <PolicyText body={body} />
                   </View>
                 )}
               </View>
@@ -94,17 +89,5 @@ const styles = StyleSheet.create({
   body: {
     paddingHorizontal: Spacing.three,
     paddingBottom: 14,
-    gap: Spacing.one,
-  },
-  line: {
-    color: Palette.grey1,
-    fontFamily: Fonts.regular,
-    fontSize: 13,
-    letterSpacing: -0.325,
-  },
-  heading: {
-    marginTop: Spacing.two,
-    color: Palette.black,
-    fontFamily: Fonts.semiBold,
   },
 });

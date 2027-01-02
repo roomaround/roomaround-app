@@ -147,11 +147,13 @@ export default function SignupScreen() {
                       <Text style={{ color: tagColor }}>{tag}</Text> {title}
                     </Text>
                   </Pressable>
-                  {/* TODO: 약관 상세 화면을 만들면 연결합니다. */}
                   <Pressable
                     accessibilityRole="button"
                     accessibilityLabel={`${title} 보기`}
-                    hitSlop={Spacing.one}>
+                    hitSlop={Spacing.one}
+                    onPress={() =>
+                      router.push({ pathname: '/terms/[termId]', params: { termId: id } })
+                    }>
                     <Image source={require('@/assets/images/login/next.svg')} style={styles.nextIcon} />
                   </Pressable>
                 </View>
