@@ -14,6 +14,7 @@ import {
 
 import CharacterBubble from '@/components/common/CharacterBubble';
 import RecommendNote from '@/components/common/RecommendNote';
+import StatusMessage from '@/components/common/StatusMessage';
 import TabHeader from '@/components/common/TabHeader';
 import ThemeCard from '@/components/common/ThemeCard';
 import BookmarkButton from '@/components/theme/BookmarkButton';
@@ -21,9 +22,12 @@ import FilterBar from '@/components/theme/FilterBar';
 import PuzzleGrid from '@/components/theme/PuzzleGrid';
 import { Fonts, Palette, Spacing } from '@/constants/theme';
 import { useDesignScale } from '@/hooks/useDesignScale';
-import { MOCK_THEMES } from '@/mocks/themes';
+import { useThemeSearch } from '@/hooks/useThemeSearch';
+import { formatPlayers, toMinutes } from '@/utils/theme';
 
 const SEARCH_BAR_HEIGHT = 40;
+// 서버가 받는 검색어의 최대 길이
+const MAX_QUERY_LENGTH = 100;
 // background.svg(393x1616)를 시안 폭에 그렸을 때의 높이
 const BACKGROUND_HEIGHT = 1616;
 
@@ -35,9 +39,10 @@ export default function ExploreScreen() {
   const cardWidth = (width / scale - Spacing.four * 2 - Spacing.two) / 2;
   const [filters, setFilters] = useState<string[]>([]);
   const [query, setQuery] = useState('');
-  const isSearching = filters.length > 0 || query.trim().length > 0;
-  // TODO: 테마 검색 API를 연결하면 검색어와 필터에 맞는 결과로 바꿉니다.
-  const results = isSearching ? MOCK_THEMES : [];
+  // 지금 고를 수 있는 필터는 장르뿐입니다.
+  const search = useThemeSearch(query, filters);
+  const { isSearching, themes } = search;
+  const hasResult = !search.isLoading && !search.failed;
 
   const handleAddFilter = (value: string) => {
     if (!filters.includes(value)) setFilters([...filters, value]);
@@ -73,7 +78,6 @@ export default function ExploreScreen() {
         <View style={styles.searchArea}>
           <View style={styles.searchBar}>
             <Image source={require('@/assets/images/theme/search.svg')} style={styles.searchIcon} />
-            {/* TODO: 테마 검색 API를 연결하면 입력값으로 검색합니다. */}
             <TextInput
               accessibilityLabel="테마명, 매장명 검색"
               placeholder="테마명, 매장명 검색"
@@ -81,6 +85,7 @@ export default function ExploreScreen() {
               returnKeyType="search"
               maxFontSizeMultiplier={1}
               style={styles.searchInput}
+              maxLength={MAX_QUERY_LENGTH}
               value={query}
               onChangeText={setQuery}
             />
@@ -97,7 +102,8 @@ export default function ExploreScreen() {
       {isSearching ? (
         <View style={styles.resultHeader}>
           <Text accessibilityRole="header" style={styles.resultTitle}>
-            검색 결과 ({results.length})
+            {/* 서버가 전체 개수를 주지 않아, 더 있으면 +를 붙입니다. */}
+            검색 결과{hasResult && ` (${themes.length}${search.hasMore ? '+' : ''})`}
           </Text>
           {/* TODO: 정렬 목록이 정해지면 누를 때 엽니다. */}
           <Pressable
@@ -137,23 +143,47 @@ export default function ExploreScreen() {
           { width: `${100 / scale}%`, height: `${100 / scale}%`, transform: [{ scale }] },
         ]}>
         <FlatList
-          data={results}
+          data={themes}
           numColumns={2}
-          keyExtractor={(theme) => String(theme.id)}
+          keyExtractor={(theme) => theme.id}
           ListHeaderComponent={header}
+          ListEmptyComponent={
+            !isSearching ? undefined : search.isLoading ? (
+              <StatusMessage loading />
+            ) : search.failed ? (
+              <StatusMessage message="테마를 불러오지 못했어요." onRetry={search.retry} />
+            ) : (
+              <StatusMessage message="조건에 맞는 테마가 없어요." />
+            )
+          }
+          onEndReached={() => {
+            // 실패한 뒤에는 자동으로 반복하지 않고 버튼으로만 다시 요청합니다.
+            if (!search.moreFailed) search.loadMore();
+          }}
           ListFooterComponent={
             isSearching ? (
-              <View style={styles.recommendNote}>
-                <RecommendNote />
-              </View>
+              <>
+                {search.loadingMore && <StatusMessage loading />}
+                {search.moreFailed && (
+                  <StatusMessage message="더 불러오지 못했어요." onRetry={search.loadMore} />
+                )}
+                <View style={styles.recommendNote}>
+                  <RecommendNote />
+                </View>
+              </>
             ) : undefined
           }
           renderItem={({ item }) => (
             <View style={{ width: cardWidth }}>
               <ThemeCard
-                {...item}
+                image={item.imageUrl}
+                title={item.name}
+                minutes={toMinutes(item.durationSeconds)}
+                people={formatPlayers(item.minPlayers, item.maxPlayers)}
+                difficulty={item.difficulty}
+                category={item.genres.map((genre) => `#${genre}`).join(' ')}
                 posterRatio={169 / 214}
-                titleAction={<BookmarkButton themeId={item.id} title={item.title} />}
+                titleAction={<BookmarkButton themeId={item.id} title={item.name} />}
                 onPress={() =>
                   router.push({ pathname: '/themes/[themeId]', params: { themeId: item.id } })
                 }

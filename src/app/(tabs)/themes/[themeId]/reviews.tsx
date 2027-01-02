@@ -49,7 +49,7 @@ export default function ThemeReviewsScreen() {
         contentContainerStyle={styles.list}
         showsVerticalScrollIndicator={false}
       />
-      {theme && <SaveBar themeId={theme.id} />}
+      {theme && <SaveBar themeId={themeId} />}
     </View>
   );
 }
