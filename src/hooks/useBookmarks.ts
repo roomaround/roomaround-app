@@ -19,6 +19,12 @@ export function toggleBookmark(id: string) {
   listeners.forEach((listener) => listener());
 }
 
+// 로그아웃하면 다음 사용자에게 보이지 않게 비웁니다.
+export function clearBookmarks() {
+  bookmarkedIds = [];
+  listeners.forEach((listener) => listener());
+}
+
 export function useBookmarks() {
   return useSyncExternalStore(subscribe, () => bookmarkedIds);
 }

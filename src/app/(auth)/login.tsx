@@ -1,9 +1,12 @@
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { useState } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { loginWithApple } from '@/api/appleLogin';
+import { ApiError } from '@/api/client';
 import { Fonts, Palette, Spacing } from '@/constants/theme';
 
 const HEADER_HEIGHT = 44;
@@ -41,6 +44,31 @@ export default function LoginScreen() {
   // 개발 모드에서는 디자인 확인용으로 Android에도 보여줍니다.
   const providers = PROVIDERS.filter(({ id }) => id !== 'apple' || Platform.OS === 'ios' || __DEV__);
 
+  const [isLoggingIn, setIsLoggingIn] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  const handleAppleLogin = async () => {
+    setIsLoggingIn(true);
+    setErrorMessage(null);
+    try {
+      const nextStep = await loginWithApple();
+      if (nextStep === 'AUTHENTICATED') {
+        // 로그인 화면으로 되돌아가지 않게 스택을 비웁니다.
+        if (router.canDismiss()) router.dismissAll();
+        router.replace('/');
+      } else if (nextStep === 'COMPLETE_SIGNUP') {
+        // TODO: 이메일 입력 화면을 정하면 가입 토큰을 넘겨 가입 API를 연결합니다.
+        router.push('/signup');
+      }
+    } catch (error) {
+      const limited = error instanceof ApiError && error.status === 429;
+      setErrorMessage(
+        limited ? '잠시 후 다시 시도해 주세요.' : '로그인하지 못했어요. 다시 시도해 주세요.',
+      );
+    }
+    setIsLoggingIn(false);
+  };
+
   return (
     <View style={styles.container}>
       <StatusBar style="dark" />
@@ -61,10 +89,14 @@ export default function LoginScreen() {
         <Text style={styles.description}>계속하려면 로그인하세요</Text>
         <View style={styles.buttons}>
           {providers.map((provider) => (
-            // TODO: 소셜 로그인 연동 시 동작을 연결합니다.
+            // TODO: Google과 Kakao 로그인을 연결합니다. 지금은 iOS의 Apple만 동작합니다.
             <Pressable
               key={provider.id}
               accessibilityRole="button"
+              disabled={isLoggingIn}
+              onPress={
+                provider.id === 'apple' && Platform.OS === 'ios' ? handleAppleLogin : undefined
+              }
               style={[
                 styles.button,
                 { backgroundColor: provider.backgroundColor, borderColor: provider.borderColor },
@@ -74,6 +106,11 @@ export default function LoginScreen() {
             </Pressable>
           ))}
         </View>
+        {errorMessage && (
+          <Text accessibilityLiveRegion="polite" style={styles.error}>
+            {errorMessage}
+          </Text>
+        )}
       </View>
 
       <View style={[styles.signupRow, { bottom: insets.bottom + Spacing.five }]}>
@@ -110,6 +147,13 @@ export default function LoginScreen() {
 }
 
 const styles = StyleSheet.create({
+  error: {
+    marginTop: Spacing.two,
+    textAlign: 'center',
+    color: Palette.danger,
+    fontFamily: Fonts.medium,
+    fontSize: 14,
+  },
   container: {
     flex: 1,
     backgroundColor: Palette.white,
