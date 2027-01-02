@@ -1,4 +1,4 @@
-import { getJson } from '@/api/client';
+import { request } from '@/api/client';
 
 export type Theme = {
   id: string;
@@ -44,12 +44,12 @@ type ThemeQuery = {
 
 export async function getThemes({ q, genres, cursor }: ThemeQuery, signal?: AbortSignal) {
   // 서버는 빈 검색어를 400으로 거부하므로 비어 있으면 보내지 않습니다.
-  return getJson<ThemePage>('/api/v1/themes', {
+  return request<ThemePage>('/api/v1/themes', {
     query: { q: q || undefined, genres, cursor },
     signal,
   });
 }
 
 export async function getThemeDetail(themeId: string, signal?: AbortSignal) {
-  return getJson<ThemeDetail>(`/api/v1/themes/${encodeURIComponent(themeId)}`, { signal });
+  return request<ThemeDetail>(`/api/v1/themes/${encodeURIComponent(themeId)}`, { signal });
 }

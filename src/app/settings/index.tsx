@@ -1,13 +1,17 @@
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { logout } from '@/api/auth';
 import BackTab, { BACK_TAB_WIDTH } from '@/components/common/BackTab';
 import ProfileSummary from '@/components/my/ProfileSummary';
 import { Fonts, Palette, Spacing } from '@/constants/theme';
+import { clearBookmarks } from '@/hooks/useBookmarks';
 import { useDesignScale } from '@/hooks/useDesignScale';
+import { resetMyProfile } from '@/hooks/useProfileId';
 
 // background.svg(393x1616)를 시안 폭에 그렸을 때의 높이
 const BACKGROUND_HEIGHT = 1616;
@@ -21,8 +25,14 @@ export default function SettingsScreen() {
   // 홈 화면처럼 시안 폭으로 배치한 내용을 기기 폭에 맞춰 확대·축소합니다.
   const scale = useDesignScale();
 
-  // TODO: 인증을 연결하면 토큰을 지운 뒤 이동합니다. 로그인 뒤 화면으로 되돌아가지 않게 스택을 비웁니다.
-  const logout = () => {
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
+
+  // 로그인 뒤 화면으로 되돌아가지 않게 스택을 비웁니다.
+  const handleLogout = async () => {
+    setIsLoggingOut(true);
+    await logout();
+    resetMyProfile();
+    clearBookmarks();
     router.dismissAll();
     router.replace('/login');
   };
@@ -78,7 +88,11 @@ export default function SettingsScreen() {
             </View>
 
             <View style={styles.footer}>
-              <Pressable accessibilityRole="button" onPress={logout} style={styles.logout}>
+              <Pressable
+                accessibilityRole="button"
+                disabled={isLoggingOut}
+                onPress={handleLogout}
+                style={styles.logout}>
                 <Text style={styles.logoutText}>로그아웃</Text>
               </Pressable>
               <Pressable
