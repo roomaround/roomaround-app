@@ -6,11 +6,12 @@ import ThemeMeta from '@/components/common/ThemeMeta';
 import { Fonts, Palette, Spacing } from '@/constants/theme';
 
 export type ThemeCardProps = {
-  image: ImageSource | number;
+  // 사진이 없으면 null
+  image: ImageSource | number | string | null;
   title: string;
-  minutes: number;
+  minutes: number | null;
   people: string;
-  difficulty: number;
+  difficulty: number | string | null;
   category: string;
   // 사진의 가로/세로 비율
   posterRatio?: number;
@@ -59,6 +60,7 @@ const styles = StyleSheet.create({
   },
   poster: {
     width: '100%',
+    backgroundColor: Palette.grey2,
     borderTopLeftRadius: 40,
     borderTopRightRadius: 40,
     borderBottomLeftRadius: 8,

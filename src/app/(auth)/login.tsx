@@ -94,8 +94,11 @@ export default function LoginScreen() {
           onPress={() => router.back()}>
           <Image source={require('@/assets/images/common/back_icon.svg')} style={styles.backIcon} />
         </Pressable>
-        {/* TODO: 앱 시작 분기를 만들면 둘러보기를 홈으로 연결합니다. */}
-        <Pressable accessibilityRole="button" hitSlop={Spacing.three}>
+        {/* 홈은 로그인이 필요해, 비회원도 볼 수 있는 테마 탐색으로 보냅니다. */}
+        <Pressable
+          accessibilityRole="button"
+          hitSlop={Spacing.three}
+          onPress={() => router.push('/explore')}>
           {/* 기본 밑줄은 두께를 바꿀 수 없어, Bold 획 두께에 맞춘 선을 직접 긋습니다. */}
           <View style={styles.browseUnderline}>
             <Text style={styles.browse}>둘러보기</Text>

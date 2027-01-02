@@ -4,7 +4,7 @@ import { Pressable, StyleSheet } from 'react-native';
 import { toggleBookmark, useBookmarks } from '@/hooks/useBookmarks';
 
 type BookmarkButtonProps = {
-  themeId: number;
+  themeId: string;
   title: string;
 };
 

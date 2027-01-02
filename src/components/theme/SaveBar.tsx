@@ -6,7 +6,7 @@ import { Fonts, Palette, Spacing } from '@/constants/theme';
 import { toggleBookmark, useBookmarks } from '@/hooks/useBookmarks';
 
 type SaveBarProps = {
-  themeId: number;
+  themeId: string;
 };
 
 // 화면 아래의 테마 담기 버튼. 제목 옆 북마크와 같은 저장 상태를 씁니다.

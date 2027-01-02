@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react';
 
 // 목록과 상세 화면이 같은 북마크 상태를 보도록 화면 밖에 둡니다.
 // TODO: 북마크 API를 연결하면 서버 상태로 바꿉니다.
-let bookmarkedIds: number[] = [];
+let bookmarkedIds: string[] = [];
 const listeners = new Set<() => void>();
 
 const subscribe = (listener: () => void) => {
@@ -12,7 +12,7 @@ const subscribe = (listener: () => void) => {
   };
 };
 
-export function toggleBookmark(id: number) {
+export function toggleBookmark(id: string) {
   bookmarkedIds = bookmarkedIds.includes(id)
     ? bookmarkedIds.filter((item) => item !== id)
     : [...bookmarkedIds, id];
