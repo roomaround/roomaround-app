@@ -26,7 +26,7 @@ export default function PartyDecisionScreen() {
       top={
         <View style={styles.row}>
           <Image
-            source={require('@/assets/images/common/character-decision.svg')}
+            source={require('@/assets/images/common/character-decision.png')}
             style={styles.character}
           />
           <View style={styles.bubbleArea}>
@@ -78,7 +78,7 @@ export default function PartyDecisionScreen() {
           </Text>
         </View>
         <Image
-          source={require('@/assets/images/common/character-record.svg')}
+          source={require('@/assets/images/common/character-record.png')}
           style={styles.recordCharacter}
         />
       </View>

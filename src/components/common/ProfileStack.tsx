@@ -5,10 +5,10 @@ import { Palette } from '@/constants/theme';
 
 // TODO: 파티 API를 연결하면 참여자 프로필을 받습니다.
 export const PROFILES = [
-  require('@/assets/images/login/profile1.svg'),
-  require('@/assets/images/login/profile2.svg'),
-  require('@/assets/images/login/profile3.svg'),
-  require('@/assets/images/login/profile4.svg'),
+  require('@/assets/images/login/profile1.png'),
+  require('@/assets/images/login/profile2.png'),
+  require('@/assets/images/login/profile3.png'),
+  require('@/assets/images/login/profile4.png'),
 ];
 
 type ProfileStackProps = {

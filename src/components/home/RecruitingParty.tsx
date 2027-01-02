@@ -18,7 +18,7 @@ export default function RecruitingParty() {
       <View style={styles.card}>
         <View style={styles.writer}>
           <Image
-            source={require('@/assets/images/login/profile3.svg')}
+            source={require('@/assets/images/login/profile3.png')}
             contentFit="contain"
             style={styles.profile}
           />

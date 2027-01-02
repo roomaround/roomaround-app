@@ -53,14 +53,14 @@ export default function ExploreScreen() {
         {/* 배경은 검색창 가운데에서 끝나고, 그 아래는 흰색입니다. */}
         <View style={styles.backgroundClip}>
           <Image
-            source={require('@/assets/images/common/background.svg')}
+            source={require('@/assets/images/common/background.png')}
             style={styles.background}
           />
         </View>
         <TabHeader
           title="테마 탐색"
           description="내 취향과 여건에 맞는 방탈출을 탐색해보세요"
-          icon={require('@/assets/images/theme/card.svg')}
+          icon={require('@/assets/images/theme/card.png')}
           action={
             // TODO: 보관함 화면을 만들면 연결합니다.
             <Pressable accessibilityRole="button" hitSlop={Spacing.three} style={styles.storageButton}>
@@ -87,7 +87,7 @@ export default function ExploreScreen() {
           </View>
           {/* 검색창 위에 겹치도록 검색창 다음에 그립니다. */}
           <Image
-            source={require('@/assets/images/theme/charcater-tablet.svg')}
+            source={require('@/assets/images/theme/charcater-tablet.png')}
             pointerEvents="none"
             style={styles.character}
           />

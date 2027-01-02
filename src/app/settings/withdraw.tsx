@@ -34,7 +34,7 @@ export default function WithdrawScreen() {
       <View style={styles.content}>
         {/* 시안의 250x250 자리 가운데에 문 그림(162x211)을 둡니다. */}
         <View style={styles.doorBox}>
-          <Image source={require('@/assets/images/my/door-peek.svg')} style={styles.door} />
+          <Image source={require('@/assets/images/my/door-peek.png')} style={styles.door} />
         </View>
         <Text accessibilityRole="header" style={styles.question}>
           {`${nickname}님,\n방방곳곳을 떠나시나요?`}
