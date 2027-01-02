@@ -32,7 +32,7 @@ export default function PartyScreen({ partyId, top, hideAlarm, children }: Party
     <View style={styles.container}>
       <StatusBar style="dark" />
       <Image
-        source={require('@/assets/images/common/background.svg')}
+        source={require('@/assets/images/common/background.png')}
         style={[styles.background, { height: 1616 * scale }]}
       />
       <View style={[styles.safeArea, { marginTop: insets.top }]}>

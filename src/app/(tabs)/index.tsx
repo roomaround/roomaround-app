@@ -61,7 +61,7 @@ export default function HomeScreen() {
       <ScrollView bounces={false} showsVerticalScrollIndicator={false}>
         <View style={styles.backgroundClip}>
           <Image
-            source={require('@/assets/images/common/background.svg')}
+            source={require('@/assets/images/common/background.png')}
             style={[styles.background, { height: backgroundHeight }]}
           />
         </View>
@@ -159,7 +159,7 @@ export default function HomeScreen() {
                   </View>
                   <View style={styles.progress}>
                     <ProgressBar ratio={3 / 4} label="4명 중 3명 투표 완료" />
-                    <Image source={require('@/assets/images/home/chest.svg')} style={styles.chest} />
+                    <Image source={require('@/assets/images/home/chest.png')} style={styles.chest} />
                   </View>
                   {/* TODO: 테마 투표 화면을 만들면 연결합니다. */}
                   <Pressable accessibilityRole="button" hitSlop={Spacing.one} style={styles.voteButton}>
@@ -176,7 +176,7 @@ export default function HomeScreen() {
                 source={require('@/assets/images/home/white-line.svg')}
                 style={styles.whiteLine}
               />
-              <Image source={require('@/assets/images/home/character-peek.svg')} style={styles.peek} />
+              <Image source={require('@/assets/images/home/character-peek.png')} style={styles.peek} />
             </View>
             <View style={styles.bottomCard}>
               <View style={styles.sectionHeader}>
@@ -184,7 +184,7 @@ export default function HomeScreen() {
                   <Text accessibilityRole="header" style={styles.sectionTitle}>
                     우리 파티 맞춤 추천
                   </Text>
-                  <Image source={require('@/assets/images/home/flag.svg')} style={styles.flag} />
+                  <Image source={require('@/assets/images/home/flag.png')} style={styles.flag} />
                 </View>
                 <MoreButton onPress={() => router.navigate('/explore')} />
               </View>

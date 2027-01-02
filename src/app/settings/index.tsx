@@ -31,7 +31,7 @@ export default function SettingsScreen() {
     <View style={styles.container}>
       <StatusBar style="dark" />
       <Image
-        source={require('@/assets/images/common/background.svg')}
+        source={require('@/assets/images/common/background.png')}
         style={[styles.background, { height: BACKGROUND_HEIGHT * scale }]}
       />
       {/* 축소·확대한 뒤에도 화면 끝까지 닿도록 폭과 높이를 배율만큼 거꾸로 줍니다. */}
@@ -54,7 +54,7 @@ export default function SettingsScreen() {
           </View>
           <View style={[styles.sheet, { paddingBottom: insets.bottom / scale + 25 }]}>
             <Image
-              source={require('@/assets/images/my/character-setting.svg')}
+              source={require('@/assets/images/my/character-setting.png')}
               style={styles.character}
             />
             <ProfileSummary />

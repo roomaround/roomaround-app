@@ -25,26 +25,26 @@ const TITLE_GAP_RATIO = 20 / 844;
 // 장식 크기는 시안 기준입니다.
 const PAGES = [
   {
-    image: require('@/assets/images/onboarding/image1.svg'),
+    image: require('@/assets/images/onboarding/image1.png'),
     title: '이번엔 어떤 방으로\n모험을 떠나볼까요?',
     description: '전국 방탈출 2,500개의 테마를 편리하게 찾아요.',
-    decoration: { source: require('@/assets/images/onboarding/map.svg'), width: 105, height: 100, top: -Spacing.one, right: 40 },
+    decoration: { source: require('@/assets/images/onboarding/map.png'), width: 105, height: 100, top: -Spacing.one, right: 40 },
     star: { source: require('@/assets/images/common/star4-y.svg'), size: 40, left: 0 },
     hasButtonStar: true,
   },
   {
-    image: require('@/assets/images/onboarding/image2.svg'),
+    image: require('@/assets/images/onboarding/image2.png'),
     title: '이미 탈출한 방은 빼고,\n우리의 취향에 맞게',
     description: '우리 파티에 딱 맞는 테마를 추천해요.',
-    decoration: { source: require('@/assets/images/onboarding/puzzle.svg'), width: 116, height: 124, top: -Spacing.four, right: 20 },
+    decoration: { source: require('@/assets/images/onboarding/puzzle.png'), width: 116, height: 124, top: -Spacing.four, right: 20 },
     star: { source: require('@/assets/images/common/star2-r.svg'), size: 116, left: -Spacing.five},
     hasButtonStar: false,
   },
   {
-    image: require('@/assets/images/onboarding/image3.svg'),
+    image: require('@/assets/images/onboarding/image3.png'),
     title: '탈출은 끝나도,\n탐험은 이어지니까',
     description: '방탈출의 새로운 기준, 방방곳곳에서 탐험을 이어가요.',
-    decoration: { source: require('@/assets/images/onboarding/signs.svg'), width: 87, height: 92, top: -Spacing.one, right: 30 },
+    decoration: { source: require('@/assets/images/onboarding/signs.png'), width: 87, height: 92, top: -Spacing.one, right: 30 },
     star: { source: require('@/assets/images/common/star2-y.svg'), size: 90, right: -35 },
     hasButtonStar: false,
   },

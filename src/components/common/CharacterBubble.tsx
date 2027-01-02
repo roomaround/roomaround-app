@@ -14,7 +14,7 @@ type CharacterBubbleProps = {
 export default function CharacterBubble({
   message,
   alert,
-  character = require('@/assets/images/common/character-head.svg'),
+  character = require('@/assets/images/common/character-head.png'),
 }: CharacterBubbleProps) {
   return (
     <View style={styles.container}>

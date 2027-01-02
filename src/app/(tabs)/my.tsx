@@ -28,7 +28,7 @@ export default function MyScreen() {
     <View style={styles.container}>
       <StatusBar style="dark" />
       <Image
-        source={require('@/assets/images/common/background.svg')}
+        source={require('@/assets/images/common/background.png')}
         style={[styles.background, { height: BACKGROUND_HEIGHT * scale }]}
       />
       {/* 축소·확대한 뒤에도 화면 끝까지 닿도록 폭과 높이를 배율만큼 거꾸로 줍니다. */}
@@ -44,7 +44,7 @@ export default function MyScreen() {
           <TabHeader
             title="마이페이지"
             description="내 탈출 정보를 한눈에 모아보세요."
-            icon={require('@/assets/images/my/compass.svg')}
+            icon={require('@/assets/images/my/compass.png')}
             iconStyle={styles.icon}
             action={
               <View style={styles.setting}>
@@ -58,7 +58,7 @@ export default function MyScreen() {
             }
           />
           <View style={[styles.sheet, { paddingBottom: bottomPadding }]}>
-            <Image source={require('@/assets/images/my/character-note.svg')} style={styles.character} />
+            <Image source={require('@/assets/images/my/character-note.png')} style={styles.character} />
 
             <ProfileSummary />
 
@@ -66,7 +66,7 @@ export default function MyScreen() {
               accessibilityRole="button"
               onPress={() => router.push('/records/new')}
               style={styles.record}>
-              <Image source={require('@/assets/images/my/character-book.svg')} style={styles.book} />
+              <Image source={require('@/assets/images/my/character-book.png')} style={styles.book} />
               <Text maxFontSizeMultiplier={1} style={styles.recordText}>
                 {'내 플레이 기록\n추가하기'}
               </Text>

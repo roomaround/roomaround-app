@@ -28,7 +28,7 @@ export default function SheetLayout({ title, footer, raised, hideBack, children 
     <View style={styles.container}>
       <StatusBar style="dark" />
       <Image
-        source={require('@/assets/images/common/background.svg')}
+        source={require('@/assets/images/common/background.png')}
         style={[styles.background, { height: 1616 * scale }]}
       />
       {/* Android는 키보드가 올라오면 창이 알아서 줄어들어, 여백을 또 주면 두 번 줄어듭니다. */}

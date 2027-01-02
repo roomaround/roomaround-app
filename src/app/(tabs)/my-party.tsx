@@ -44,7 +44,7 @@ export default function MyPartyScreen() {
       <TabHeader
         title="내 파티"
         description="내 친구들과 파티를 만들고 취향을 모아보세요"
-        icon={require('@/assets/images/onboarding/puzzle.svg')}
+        icon={require('@/assets/images/onboarding/puzzle.png')}
         iconStyle={styles.icon}
         action={
           <View style={styles.alarm}>
@@ -63,7 +63,7 @@ export default function MyPartyScreen() {
     <View style={styles.container}>
       <StatusBar style="dark" />
       <Image
-        source={require('@/assets/images/common/background.svg')}
+        source={require('@/assets/images/common/background.png')}
         style={[styles.background, { height: BACKGROUND_HEIGHT * scale }]}
       />
       {/* 축소·확대한 뒤에도 화면 끝까지 닿도록 폭과 높이를 배율만큼 거꾸로 줍니다.

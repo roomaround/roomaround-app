@@ -62,7 +62,7 @@ export default function ReportScreen() {
           <View style={[styles.content, { height: `${100 / scale}%`, transform: [{ scale }] }]}>
             <View style={styles.done}>
               <Image
-                source={require('@/assets/images/community/character-check.svg')}
+                source={require('@/assets/images/community/character-check.png')}
                 contentFit="contain"
                 style={styles.character}
               />

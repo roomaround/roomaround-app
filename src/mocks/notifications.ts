@@ -61,7 +61,7 @@ export const NOTIFICATION_SECTIONS: { title: string; data: Notification[] }[] = 
       },
       {
         id: 'welcome',
-        icon: require('@/assets/images/alram/character-head.svg'),
+        icon: require('@/assets/images/alram/character-head.png'),
         title: '방방곳곳, 첫 시작',
         body: '@@ 님, 방방곳곳에 오신 것을 환영해요! 새로운 방탈출 모험을 시작해 보세요',
         time: '1년 전',

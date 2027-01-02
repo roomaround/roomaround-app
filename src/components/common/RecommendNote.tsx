@@ -14,7 +14,7 @@ export default function RecommendNote() {
           {'우리 파티가 모두 안 해본 방을\n우선으로 추천해드려요.'}
         </Text>
       </View>
-      <Image source={require('@/assets/images/common/character-flag.svg')} style={styles.character} />
+      <Image source={require('@/assets/images/common/character-flag.png')} style={styles.character} />
     </View>
   );
 }

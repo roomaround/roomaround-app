@@ -39,7 +39,7 @@ export default function CommunityScreen() {
       <TabHeader
         title="탈출 커뮤니티"
         description="방탈출을 함께할 동행을 구해보세요"
-        icon={require('@/assets/images/community/twinkle.svg')}
+        icon={require('@/assets/images/community/twinkle.png')}
         iconStyle={styles.icon}
         action={
           <View style={styles.alarm}>
@@ -52,7 +52,7 @@ export default function CommunityScreen() {
           alert
           // 한 줄에 다 들어가지 않아, 마지막 글자만 떨어지지 않게 줄을 나눕니다.
           message={'탈출 후기 작성 시\n스토리 및 장치 스포일러를 자제해주세요'}
-          character={require('@/assets/images/community/character-head-cry.svg')}
+          character={require('@/assets/images/community/character-head-cry.png')}
         />
       </View>
       <View style={styles.sheetTop}>
@@ -76,7 +76,7 @@ export default function CommunityScreen() {
     <View style={styles.container}>
       <StatusBar style="dark" />
       <Image
-        source={require('@/assets/images/common/background.svg')}
+        source={require('@/assets/images/common/background.png')}
         style={[styles.background, { height: BACKGROUND_HEIGHT * scale }]}
       />
       {/* 축소·확대한 뒤에도 화면 끝까지 닿도록 폭과 높이를 배율만큼 거꾸로 줍니다.
